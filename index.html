@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Meta Trading AI - Deriv M1 Analyzer</title>
+  <title>Meta Trading AI - Deriv M1 Real</title>
   <style>
     :root {
       --bg-main: #09080f;
       --bg-card: #12101d;
       --bg-module: #191628;
-      --border-subtle: rgba(139, 92, 246, 0.22);
-      --accent-purple: #8b5cf6;
+      --border-subtle: rgba(139, 92, 246, 0.24);
       --accent-glow: rgba(139, 92, 246, 0.45);
       --text-main: #f3f4f6;
       --text-muted: #8e8ca3;
@@ -73,10 +72,7 @@
       box-shadow: 0 0 12px var(--accent-glow);
     }
 
-    .brand-title {
-      font-size: 16px;
-      font-weight: 700;
-    }
+    .brand-title { font-size: 16px; font-weight: 700; }
 
     .badge-ultra {
       background: linear-gradient(90deg, rgba(139, 92, 246, 0.25), rgba(109, 40, 217, 0.35));
@@ -120,23 +116,16 @@
       flex-shrink: 0;
     }
 
-    .dot.connected {
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-    }
-
-    .dot.error {
-      background: var(--red);
-      box-shadow: 0 0 8px var(--red);
-    }
+    .dot.connected { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .dot.error { background: var(--red); box-shadow: 0 0 8px var(--red); }
 
     .retry-mini {
-      background: rgba(139, 92, 246, 0.2);
-      border: 1px solid rgba(167, 139, 250, 0.35);
+      background: rgba(139, 92, 246, 0.22);
+      border: 1px solid rgba(167, 139, 250, 0.4);
       color: #e9d5ff;
-      padding: 3px 8px;
+      padding: 4px 10px;
       border-radius: 8px;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
@@ -162,15 +151,17 @@
 
     .asset-select-wrap {
       flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
     }
 
-    select {
+    select#symbolSelect {
       width: 100%;
-      appearance: none;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(167, 139, 250, 0.35);
       color: var(--text-main);
-      padding: 9px 12px;
+      padding: 10px 32px 10px 12px;
       border-radius: 12px;
       font-size: 13px;
       font-weight: 700;
@@ -178,11 +169,17 @@
       cursor: pointer;
     }
 
+    select#symbolSelect option,
+    select#symbolSelect optgroup {
+      background: #141122;
+      color: #f3f4f6;
+    }
+
     .tf-pill {
       background: rgba(139, 92, 246, 0.2);
       border: 1px solid rgba(139, 92, 246, 0.45);
       color: #e9d5ff;
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-radius: 12px;
       font-size: 12px;
       font-weight: 700;
@@ -262,7 +259,7 @@
     }
 
     .stage-title { font-size: 15px; font-weight: 600; color: #fff; }
-    .stage-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+    .stage-sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; max-width: 320px; }
 
     .signal-result {
       display: none;
@@ -507,13 +504,13 @@
         <div class="brand-logo">M</div>
         <div class="brand-title">Meta Trading</div>
       </div>
-      <div class="badge-ultra">⚛ Meta Ultra • Deriv</div>
+      <div class="badge-ultra">⚛ Meta Ultra • Deriv Live</div>
     </div>
 
     <div class="status-row">
       <div class="conn-status">
         <span class="dot" id="wsDot"></span>
-        <span id="wsText">Iniciando conexión con Deriv...</span>
+        <span id="wsText">Conectando a servidor real de Deriv...</span>
       </div>
       <button class="retry-mini" id="retryBtn">Reconectar</button>
     </div>
@@ -521,8 +518,8 @@
     <div id="viewSignal" class="main-card">
       <div class="asset-bar">
         <div class="asset-select-wrap">
-          <select id="symbolSelect">
-            <optgroup label="Deriv Sintéticos (24/7)">
+          <select id="symbolSelect" aria-label="Seleccionar par o índice de Deriv">
+            <optgroup label="Índices Sintéticos Deriv (24/7)">
               <option value="R_100" selected>Volatility 100 Index</option>
               <option value="R_75">Volatility 75 Index</option>
               <option value="R_50">Volatility 50 Index</option>
@@ -530,14 +527,23 @@
               <option value="R_10">Volatility 10 Index</option>
               <option value="1HZ100V">Volatility 100 (1s)</option>
               <option value="1HZ75V">Volatility 75 (1s)</option>
+              <option value="1HZ50V">Volatility 50 (1s)</option>
+              <option value="1HZ25V">Volatility 25 (1s)</option>
+              <option value="1HZ10V">Volatility 10 (1s)</option>
               <option value="BOOM1000">Boom 1000 Index</option>
+              <option value="BOOM500">Boom 500 Index</option>
               <option value="CRASH1000">Crash 1000 Index</option>
+              <option value="CRASH500">Crash 500 Index</option>
             </optgroup>
-            <optgroup label="Deriv Forex">
+            <optgroup label="Pares Forex Deriv">
               <option value="frxEURUSD">EUR/USD</option>
-              <option value="frxGBPJPY">GBP/JPY</option>
               <option value="frxGBPUSD">GBP/USD</option>
               <option value="frxUSDJPY">USD/JPY</option>
+              <option value="frxGBPJPY">GBP/JPY</option>
+              <option value="frxAUDUSD">AUD/USD</option>
+              <option value="frxUSDCAD">USD/CAD</option>
+              <option value="frxUSDCHF">USD/CHF</option>
+              <option value="frxEURJPY">EUR/JPY</option>
             </optgroup>
           </select>
         </div>
@@ -546,7 +552,7 @@
 
       <div class="price-strip">
         <div class="price-box">
-          <span id="tickCounter">Precio Deriv (0 ticks)</span>
+          <span id="tickCounter">Precio Real Deriv (0 ticks)</span>
           <div class="price-val" id="livePrice">---.----</div>
         </div>
         <div class="timer-box">
@@ -566,7 +572,7 @@
             </svg>
           </div>
           <div class="stage-title" id="scanTitle">Preparando tu señal</div>
-          <div class="stage-sub" id="scanSubtitle">Solicitando flujo de velas M1 a Deriv...</div>
+          <div class="stage-sub" id="scanSubtitle">Esperando flujo real de velas M1 desde Deriv...</div>
         </div>
 
         <div id="signalResult" class="signal-result">
@@ -680,10 +686,10 @@
     </div>
 
     <div id="viewHelp" class="panel-overlay">
-      <h3 style="font-size:15px;">Guía de Precisión M1 en Deriv</h3>
+      <h3 style="font-size:15px;">Conexión Real a Deriv</h3>
       <p style="font-size:12px; color:#d1d5db; line-height:1.5;">
-        • Si tu red o DNS bloquea WebSockets externos, el sistema activa un flujo continuo sintético para que puedas probar las señales sin quedarte bloqueado.<br><br>
-        • Entra a 1 minuto (Rise/Fall) cuando el reloj marque entre <strong>00:59 y 00:50</strong> y la probabilidad supere el <strong>78%</strong>.
+        • Este analizador usa únicamente datos reales de Deriv por WebSocket (sin simulación).<br><br>
+        • Si ves <strong>código 1006</strong>, prueba cambiar de datos móviles a Wi-Fi (o viceversa), desactivar VPN/bloqueador de red, o abrir la página en Chrome/Safari actualizados.
       </p>
     </div>
   </div>
@@ -695,13 +701,17 @@
   </div>
 
   <script>
-    const DERIV_WS_URL = "wss://ws.derivws.com/websockets/v3?app_id=1089";
+    const DERIV_ENDPOINTS = [
+      "wss://ws.derivws.com/websockets/v3?app_id=1089",
+      "wss://ws.binaryws.com/websockets/v3?app_id=1089",
+      "wss://ws.derivws.com/websockets/v3?app_id=36582"
+    ];
+
+    let endpointIndex = 0;
     let ws = null;
     let pingTimer = null;
     let reconnectTimer = null;
-    let fallbackTimer = null;
     let failCount = 0;
-    let usingFallback = false;
 
     let currentSymbol = "R_100";
     let candles = [];
@@ -715,91 +725,19 @@
     const livePriceEl = document.getElementById("livePrice");
     const tickCounterEl = document.getElementById("tickCounter");
 
-    function getBasePrice(sym) {
-      const map = {
-        R_100: 1420.50, R_75: 9840.20, R_50: 412.85,
-        R_25: 2310.40, R_10: 654.15, "1HZ100V": 1510.00,
-        "1HZ75V": 8820.10, BOOM1000: 5420.30, CRASH1000: 3210.75,
-        frxEURUSD: 1.08420, frxGBPJPY: 192.450, frxGBPUSD: 1.27150, frxUSDJPY: 151.320
-      };
-      return map[sym] || 1000;
-    }
-
     function getDecimals(sym) {
       if (sym.includes("JPY")) return 3;
       if (sym.startsWith("frx")) return 5;
       return 2;
     }
 
-    function startFallbackFeed() {
-      if (usingFallback) return;
-      usingFallback = true;
-      wsDot.className = "dot";
-      wsText.textContent = "Modo Simulación Local (WSS bloqueado)";
-      document.getElementById("scanSubtitle").textContent = "Simulando velas M1 para análisis...";
-
-      const base = getBasePrice(currentSymbol);
-      let price = base;
-      const nowSec = Math.floor(Date.now() / 1000);
-      const startEpoch = nowSec - (nowSec % 60) - 59 * 60;
-
-      candles = [];
-      for (let i = 0; i < 60; i++) {
-        const vol = base * 0.0012;
-        const open = price;
-        const delta = (Math.random() - 0.48) * vol;
-        const close = Math.max(0.0001, open + delta);
-        const high = Math.max(open, close) + Math.random() * vol * 0.5;
-        const low = Math.min(open, close) - Math.random() * vol * 0.5;
-        candles.push({ epoch: startEpoch + i * 60, open, high, low, close });
-        price = close;
-      }
-      recentTicks = candles.slice(-25).map(c => c.close);
-      runQuantEngine(false);
-
-      clearInterval(fallbackTimer);
-      fallbackTimer = setInterval(() => {
-        if (!usingFallback) return;
-        const vol = base * 0.00045;
-        const prevPrice = recentTicks[recentTicks.length - 1] || base;
-        const nextPrice = Math.max(0.0001, prevPrice + (Math.random() - 0.49) * vol);
-        const curEpoch = Math.floor(Date.now() / 1000);
-        const candleEpoch = curEpoch - (curEpoch % 60);
-
-        tickCount++;
-        tickCounterEl.textContent = `Simulado (${tickCount} ticks)`;
-        livePriceEl.textContent = nextPrice.toFixed(getDecimals(currentSymbol));
-        recentTicks.push(nextPrice);
-        if (recentTicks.length > 60) recentTicks.shift();
-
-        const lastC = candles[candles.length - 1];
-        if (lastC && lastC.epoch === candleEpoch) {
-          lastC.close = nextPrice;
-          lastC.high = Math.max(lastC.high, nextPrice);
-          lastC.low = Math.min(lastC.low, nextPrice);
-        } else {
-          candles.push({
-            epoch: candleEpoch,
-            open: nextPrice,
-            high: nextPrice,
-            low: nextPrice,
-            close: nextPrice
-          });
-          if (candles.length > 80) candles.shift();
-        }
-        runQuantEngine(false);
-      }, 1200);
-    }
-
-    function stopFallbackFeed() {
-      usingFallback = false;
-      clearInterval(fallbackTimer);
-    }
-
     function connectDeriv(manual = false) {
       clearTimeout(reconnectTimer);
       clearInterval(pingTimer);
-      if (manual) failCount = 0;
+      if (manual) {
+        failCount = 0;
+        endpointIndex = 0;
+      }
 
       if (ws) {
         ws.onopen = null;
@@ -809,33 +747,25 @@
         try { ws.close(); } catch (e) {}
       }
 
+      const url = DERIV_ENDPOINTS[endpointIndex % DERIV_ENDPOINTS.length];
       wsDot.className = "dot";
-      wsText.textContent = `Conectando a Deriv (intento ${failCount + 1})...`;
-
-      const timeoutGuard = setTimeout(() => {
-        if (ws && ws.readyState !== WebSocket.OPEN) {
-          wsDot.className = "dot error";
-          wsText.textContent = "Timeout WSS Deriv -> Activando respaldo";
-          startFallbackFeed();
-        }
-      }, 5000);
+      wsText.textContent = `Conectando a Deriv real (servidor ${(endpointIndex % DERIV_ENDPOINTS.length) + 1}/${DERIV_ENDPOINTS.length})...`;
+      document.getElementById("scanTitle").textContent = "Conectando a Deriv";
+      document.getElementById("scanSubtitle").textContent = "Estableciendo canal WebSocket en vivo...";
 
       try {
-        ws = new WebSocket(DERIV_WS_URL);
+        ws = new WebSocket(url);
       } catch (err) {
-        clearTimeout(timeoutGuard);
-        wsDot.className = "dot error";
-        wsText.textContent = "Error WebSocket -> Respaldo activo";
-        startFallbackFeed();
+        handleConnectionFailure("Error al abrir WebSocket");
         return;
       }
 
       ws.onopen = () => {
-        clearTimeout(timeoutGuard);
-        stopFallbackFeed();
         failCount = 0;
         wsDot.className = "dot connected";
         wsText.textContent = "Deriv Conectado • En vivo";
+        document.getElementById("scanTitle").textContent = "Preparando tu señal";
+        document.getElementById("scanSubtitle").textContent = "Leyendo velas M1 reales de Deriv...";
         subscribeSymbol(currentSymbol);
 
         pingTimer = setInterval(() => {
@@ -850,7 +780,10 @@
 
         if (data.error) {
           wsDot.className = "dot error";
-          wsText.textContent = data.error.message || "Error de mercado en Deriv";
+          const msg = data.error.message || "Mercado no disponible";
+          wsText.textContent = `Deriv: ${msg}`;
+          document.getElementById("scanTitle").textContent = "Activo no disponible";
+          document.getElementById("scanSubtitle").textContent = `${msg} — Selecciona otro par o índice.`;
           return;
         }
 
@@ -872,7 +805,7 @@
           const epoch = parseInt(o.open_time);
 
           tickCount++;
-          tickCounterEl.textContent = `Precio Deriv (${tickCount} ticks)`;
+          tickCounterEl.textContent = `Precio Real Deriv (${tickCount} ticks)`;
           livePriceEl.textContent = price.toFixed(getDecimals(currentSymbol));
 
           recentTicks.push(price);
@@ -898,26 +831,27 @@
       };
 
       ws.onerror = () => {
-        clearTimeout(timeoutGuard);
         wsDot.className = "dot error";
-        wsText.textContent = "Fallo de red WSS Deriv";
+        wsText.textContent = "Error de conexión con Deriv";
       };
 
       ws.onclose = (ev) => {
-        clearTimeout(timeoutGuard);
         clearInterval(pingTimer);
-        failCount++;
-        const codeInfo = ev && ev.code ? ` (código ${ev.code})` : "";
-        wsDot.className = "dot error";
-        wsText.textContent = `Desconectado de Deriv${codeInfo}`;
-
-        if (failCount >= 2) {
-          startFallbackFeed();
-        }
-
-        const delay = Math.min(15000, 3000 * failCount);
-        reconnectTimer = setTimeout(() => connectDeriv(false), delay);
+        const codeText = ev && ev.code ? `código ${ev.code}` : "cerrado";
+        handleConnectionFailure(`Desconectado de Deriv (${codeText})`);
       };
+    }
+
+    function handleConnectionFailure(reason) {
+      failCount++;
+      endpointIndex++;
+      wsDot.className = "dot error";
+      wsText.textContent = `${reason} • Reintentando...`;
+      document.getElementById("scanTitle").textContent = "Sin conexión en vivo con Deriv";
+      document.getElementById("scanSubtitle").textContent = "Reintentando conexión real al servidor de Deriv...";
+
+      const delay = Math.min(12000, 2500 * Math.min(failCount, 4));
+      reconnectTimer = setTimeout(() => connectDeriv(false), delay);
     }
 
     function subscribeSymbol(symbol) {
@@ -925,6 +859,8 @@
       candles = [];
       recentTicks = [];
       tickCount = 0;
+      livePriceEl.textContent = "---.----";
+      tickCounterEl.textContent = "Precio Real Deriv (0 ticks)";
       resetUI();
       ws.send(JSON.stringify({ forget_all: ["ticks", "candles"] }));
       ws.send(JSON.stringify({
@@ -1098,8 +1034,9 @@
       document.getElementById("bannerTitle").textContent = "Señal Activa • Recalcular";
       document.getElementById("bannerSub").textContent = `Último análisis (${secondsLeft}s vela)`;
 
+      const selectedLabel = document.getElementById("symbolSelect").selectedOptions[0].textContent;
       const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      signalHistory.unshift({ symbol: currentSymbol, direction, probability, time: timeStr });
+      signalHistory.unshift({ symbol: selectedLabel, direction, probability, time: timeStr });
       if (signalHistory.length > 20) signalHistory.pop();
       renderHistory();
     }
@@ -1141,23 +1078,22 @@
     document.getElementById("symbolSelect").addEventListener("change", (e) => {
       currentSymbol = e.target.value;
       lastSignalEpoch = 0;
-      if (usingFallback) {
-        stopFallbackFeed();
-        startFallbackFeed();
-      } else {
+      if (ws && ws.readyState === WebSocket.OPEN) {
         subscribeSymbol(currentSymbol);
+      } else {
+        connectDeriv(true);
       }
     });
 
     document.getElementById("retryBtn").addEventListener("click", () => {
-      stopFallbackFeed();
       connectDeriv(true);
     });
 
     document.getElementById("analyzeBtn").addEventListener("click", () => {
+      if (candles.length < 25) return;
       resetUI();
       document.getElementById("scanTitle").textContent = "Ejecutando 8 modelos...";
-      setTimeout(() => runQuantEngine(true), 500);
+      setTimeout(() => runQuantEngine(true), 450);
     });
 
     document.getElementById("clearHistBtn").addEventListener("click", () => {
