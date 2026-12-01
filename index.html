@@ -17,7 +17,6 @@
       --green-bg: rgba(16, 185, 129, 0.14);
       --red: #ef4444;
       --red-bg: rgba(239, 68, 68, 0.14);
-      --amber: #f59e0b;
     }
 
     * {
@@ -34,7 +33,7 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding-bottom: 78px;
+      padding-bottom: 32px;
     }
 
     .app-container {
@@ -50,7 +49,6 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 4px 0;
     }
 
     .brand {
@@ -74,61 +72,27 @@
 
     .brand-title { font-size: 16px; font-weight: 700; }
 
-    .badge-ultra {
-      background: linear-gradient(90deg, rgba(139, 92, 246, 0.25), rgba(109, 40, 217, 0.35));
-      border: 1px solid rgba(167, 139, 250, 0.4);
-      color: #ddd6fe;
-      padding: 5px 11px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    .status-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 11px;
-    }
-
-    .conn-status {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--text-muted);
-      flex: 1;
-      min-width: 0;
-    }
-
-    .conn-status span:last-child {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--amber);
-      box-shadow: 0 0 8px var(--amber);
-      flex-shrink: 0;
-    }
-
-    .dot.connected { background: var(--green); box-shadow: 0 0 8px var(--green); }
-    .dot.error { background: var(--red); box-shadow: 0 0 8px var(--red); }
-
-    .retry-mini {
-      background: rgba(139, 92, 246, 0.25);
-      border: 1px solid rgba(167, 139, 250, 0.45);
-      color: #fff;
+    #badge {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
       padding: 5px 10px;
-      border-radius: 8px;
+      border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
+    }
+
+    #badge.bad {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    #feed {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      word-break: break-word;
     }
 
     .main-card {
@@ -142,43 +106,22 @@
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
     }
 
-    .asset-bar {
+    .controls-row {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       gap: 8px;
+      align-items: center;
     }
 
-    .asset-select-wrap {
+    select {
       flex: 1;
-      position: relative;
-      z-index: 5;
-    }
-
-    select#symbolSelect {
-      width: 100%;
-      -webkit-appearance: menulist;
-      appearance: menulist;
       background-color: #1c182e;
-      border: 1px solid rgba(167, 139, 250, 0.5);
-      color: #ffffff;
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      color: #fff;
       padding: 10px;
       border-radius: 12px;
       font-size: 13px;
       font-weight: 700;
       outline: none;
-      cursor: pointer;
-    }
-
-    .tf-pill {
-      background: rgba(139, 92, 246, 0.22);
-      border: 1px solid rgba(139, 92, 246, 0.45);
-      color: #e9d5ff;
-      padding: 9px 12px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
     }
 
     .price-strip {
@@ -187,11 +130,11 @@
       align-items: center;
       background: rgba(0, 0, 0, 0.28);
       border-radius: 12px;
-      padding: 8px 12px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .price-box span, .timer-box span {
+    .price-strip span {
       display: block;
       font-size: 10px;
       color: var(--text-muted);
@@ -199,151 +142,54 @@
     }
 
     .price-val {
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 800;
       font-variant-numeric: tabular-nums;
       margin-top: 2px;
     }
 
-    .timer-box { text-align: right; }
-
-    .timer-val {
-      font-size: 14px;
-      font-weight: 700;
-      color: #c4b5fd;
-      font-variant-numeric: tabular-nums;
-      margin-top: 2px;
-    }
-
-    .core-stage {
-      min-height: 175px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+    .signal-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 14px;
       text-align: center;
-      padding: 10px 0;
-    }
-
-    .atom-wrap {
-      width: 92px;
-      height: 92px;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 10px;
-    }
-
-    .atom-svg {
-      width: 100%;
-      height: 100%;
-      filter: drop-shadow(0 0 12px rgba(167, 139, 250, 0.7));
-      animation: pulseAtom 2.4s ease-in-out infinite;
-    }
-
-    .orbit { transform-origin: 50px 50px; }
-    .orbit-1 { animation: spin 5s linear infinite; }
-    .orbit-2 { animation: spinReverse 6s linear infinite; }
-    .orbit-3 { animation: spin 7s linear infinite; }
-
-    @keyframes spin { 100% { transform: rotate(360deg); } }
-    @keyframes spinReverse { 100% { transform: rotate(-360deg); } }
-    @keyframes pulseAtom {
-      0%, 100% { transform: scale(0.96); opacity: 0.9; }
-      50% { transform: scale(1.04); opacity: 1; }
-    }
-
-    .stage-title { font-size: 15px; font-weight: 600; color: #fff; }
-    .stage-sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; max-width: 320px; }
-
-    .signal-result {
-      display: none;
-      width: 100%;
       flex-direction: column;
       align-items: center;
       gap: 8px;
-      animation: fadeIn 0.35s ease;
     }
 
-    .signal-result.active { display: flex; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .direction-badge {
-      font-size: 28px;
+    .dir-pill {
+      font-size: 24px;
       font-weight: 900;
-      letter-spacing: 1px;
-      padding: 10px 26px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      padding: 8px 22px;
+      border-radius: 14px;
     }
 
-    .direction-badge.up {
+    .dir-pill.up {
       background: var(--green-bg);
       color: var(--green);
       border: 1px solid rgba(16, 185, 129, 0.45);
-      box-shadow: 0 0 24px rgba(16, 185, 129, 0.25);
     }
 
-    .direction-badge.down {
+    .dir-pill.down {
       background: var(--red-bg);
       color: var(--red);
       border: 1px solid rgba(239, 68, 68, 0.45);
-      box-shadow: 0 0 24px rgba(239, 68, 68, 0.25);
     }
 
-    .prob-meter {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 12px;
-      padding: 10px 14px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .dir-pill.wait {
+      background: rgba(139, 92, 246, 0.15);
+      color: #ddd6fe;
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      font-size: 16px;
     }
 
-    .prob-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      margin-bottom: 6px;
+    .prob-txt {
+      font-size: 13px;
+      color: #e5e7eb;
     }
-
-    .prob-bar-bg {
-      width: 100%;
-      height: 7px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .prob-bar-fill {
-      height: 100%;
-      border-radius: 99px;
-      transition: width 0.5s ease;
-    }
-
-    .entry-advice {
-      font-size: 11px;
-      color: #d1d5db;
-      background: rgba(139, 92, 246, 0.14);
-      padding: 6px 12px;
-      border-radius: 8px;
-      width: 100%;
-    }
-
-    .session-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-    }
-
-    .session-label { color: var(--text-muted); }
-    .session-value { color: #e5e7eb; font-weight: 600; }
 
     .modules-grid {
       display: grid;
@@ -357,747 +203,401 @@
       border-radius: 12px;
       padding: 9px 10px;
       display: flex;
-      align-items: flex-start;
-      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
     }
 
     .mod-card.bull { border-color: rgba(16, 185, 129, 0.35); }
     .mod-card.bear { border-color: rgba(239, 68, 68, 0.35); }
 
-    .mod-check {
-      font-size: 11px;
-      margin-top: 2px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .mod-card.bull .mod-check { color: var(--green); }
-    .mod-card.bear .mod-check { color: var(--red); }
-
-    .mod-info { flex: 1; min-width: 0; }
-
-    .mod-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .mod-name { font-size: 12px; font-weight: 700; color: #f9fafb; }
-
     .mod-vote {
       font-size: 10px;
-      font-weight: 700;
-      padding: 1px 5px;
-      border-radius: 4px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.07);
     }
 
     .mod-card.bull .mod-vote { background: var(--green-bg); color: var(--green); }
     .mod-card.bear .mod-vote { background: var(--red-bg); color: var(--red); }
 
-    .mod-desc {
-      font-size: 10px;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 2px;
-    }
-
-    .action-banner {
-      background: linear-gradient(90deg, #3b2667 0%, #261945 100%);
+    .btn-refresh {
+      width: 100%;
+      background: linear-gradient(90deg, #4c1d95, #2e1065);
       border: 1px solid rgba(167, 139, 250, 0.45);
+      color: #fff;
+      padding: 12px;
       border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
-    }
-
-    .banner-left { display: flex; align-items: center; gap: 10px; }
-
-    .radar-icon {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2px solid #c4b5fd;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .radar-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #c4b5fd;
-      animation: ping 1.5s infinite;
-    }
-
-    @keyframes ping {
-      0% { transform: scale(0.8); opacity: 1; }
-      100% { transform: scale(1.8); opacity: 0; }
-    }
-
-    .banner-texts h4 { font-size: 13px; font-weight: 700; color: #fff; }
-    .banner-texts p { font-size: 11px; color: #c4b5fd; margin-top: 1px; }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #0d0b14;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      justify-content: space-around;
-      padding: 10px 0 14px;
-      z-index: 50;
-    }
-
-    .nav-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .nav-item.active { color: #c4b5fd; }
-
-    .panel-overlay {
-      display: none;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 16px;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .panel-overlay.visible { display: flex; }
-
-    .history-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 10px;
-      background: var(--bg-module);
-      border-radius: 10px;
-      font-size: 12px;
     }
   </style>
 </head>
 <body>
-
   <div class="app-container">
     <div class="top-bar">
       <div class="brand">
         <div class="brand-logo">M</div>
         <div class="brand-title">Meta Trading</div>
       </div>
-      <div class="badge-ultra">⚛ Meta Ultra • Deriv</div>
+      <div id="badge" class="bad">CONECTANDO</div>
     </div>
 
-    <div class="status-row">
-      <div class="conn-status">
-        <span class="dot" id="wsDot"></span>
-        <span id="wsText">Conectando a Deriv...</span>
-      </div>
-      <button class="retry-mini" id="retryBtn">Reconectar</button>
-    </div>
+    <div id="feed">Iniciando...</div>
 
-    <div id="viewSignal" class="main-card">
-      <div class="asset-bar">
-        <div class="asset-select-wrap">
-          <select id="symbolSelect" aria-label="Seleccionar par o índice de Deriv">
-            <optgroup label="Sintéticos Deriv (24/7)">
-              <option value="R_100" selected>Volatility 100 Index</option>
-              <option value="R_75">Volatility 75 Index</option>
-              <option value="R_50">Volatility 50 Index</option>
-              <option value="R_25">Volatility 25 Index</option>
-              <option value="R_10">Volatility 10 Index</option>
-              <option value="1HZ100V">Volatility 100 (1s)</option>
-              <option value="1HZ75V">Volatility 75 (1s)</option>
-              <option value="BOOM1000">Boom 1000 Index</option>
-              <option value="CRASH1000">Crash 1000 Index</option>
-            </optgroup>
-            <optgroup label="Forex Deriv">
-              <option value="frxEURUSD">EUR/USD</option>
-              <option value="frxGBPUSD">GBP/USD</option>
-              <option value="frxUSDJPY">USD/JPY</option>
-              <option value="frxGBPJPY">GBP/JPY</option>
-            </optgroup>
-          </select>
-        </div>
-        <div class="tf-pill">M1 • 60s</div>
+    <div class="main-card">
+      <div class="controls-row">
+        <select id="pairSelect" aria-label="Activo Deriv">
+          <optgroup label="Sintéticos Deriv (24/7)">
+            <option value="R_100|Volatility 100 Index" selected>Volatility 100 Index</option>
+            <option value="R_75|Volatility 75 Index">Volatility 75 Index</option>
+            <option value="R_50|Volatility 50 Index">Volatility 50 Index</option>
+            <option value="R_25|Volatility 25 Index">Volatility 25 Index</option>
+            <option value="R_10|Volatility 10 Index">Volatility 10 Index</option>
+            <option value="1HZ100V|Volatility 100 (1s)">Volatility 100 (1s)</option>
+            <option value="BOOM1000|Boom 1000 Index">Boom 1000 Index</option>
+            <option value="CRASH1000|Crash 1000 Index">Crash 1000 Index</option>
+          </optgroup>
+          <optgroup label="Forex Deriv">
+            <option value="frxEURUSD|EUR/USD">EUR/USD</option>
+            <option value="frxGBPUSD|GBP/USD">GBP/USD</option>
+            <option value="frxUSDJPY|USD/JPY">USD/JPY</option>
+            <option value="frxGBPJPY|GBP/JPY">GBP/JPY</option>
+          </optgroup>
+        </select>
+
+        <select id="tf" aria-label="Temporalidad">
+          <option value="1min" selected>1min</option>
+          <option value="5min">5min</option>
+          <option value="15min">15min</option>
+        </select>
       </div>
 
       <div class="price-strip">
-        <div class="price-box">
-          <span id="tickCounter">Deriv Live (0 ticks)</span>
-          <div class="price-val" id="livePrice">---.----</div>
+        <div>
+          <span>Último Precio</span>
+          <div class="price-val" id="lastPrice">---.----</div>
         </div>
-        <div class="timer-box">
-          <span>Cierre Vela M1</span>
-          <div class="timer-val" id="candleTimer">00:60</div>
-        </div>
-      </div>
-
-      <div class="core-stage">
-        <div id="scanningState">
-          <div class="atom-wrap">
-            <svg class="atom-svg" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="6" fill="#fff" />
-              <ellipse class="orbit orbit-1" cx="50" cy="50" rx="40" ry="15" fill="none" stroke="#c4b5fd" stroke-width="2.2" />
-              <ellipse class="orbit orbit-2" cx="50" cy="50" rx="40" ry="15" transform="rotate(60 50 50)" fill="none" stroke="#a78bfa" stroke-width="2.2" />
-              <ellipse class="orbit orbit-3" cx="50" cy="50" rx="40" ry="15" transform="rotate(120 50 50)" fill="none" stroke="#8b5cf6" stroke-width="2.2" />
-            </svg>
-          </div>
-          <div class="stage-title" id="scanTitle">Preparando tu señal</div>
-          <div class="stage-sub" id="scanSubtitle">Esperando conexión WebSocket con Deriv...</div>
-        </div>
-
-        <div id="signalResult" class="signal-result">
-          <div id="directionBadge" class="direction-badge up">▲ SUBE (CALL)</div>
-          <div class="prob-meter">
-            <div class="prob-header">
-              <span style="color: var(--text-muted);">Probabilidad Cuántica</span>
-              <strong id="probText" style="color: #fff;">85%</strong>
-            </div>
-            <div class="prob-bar-bg">
-              <div id="probBar" class="prob-bar-fill" style="width: 85%; background: var(--green);"></div>
-            </div>
-          </div>
-          <div class="entry-advice" id="entryAdvice">
-            Expiración: 1 Minuto • Entra en apertura o leve retroceso
-          </div>
+        <div style="text-align:right;">
+          <span>Velas Cargadas</span>
+          <div class="price-val" id="candleCount">0</div>
         </div>
       </div>
 
-      <div class="session-row">
-        <span class="session-label">◉ Sesión Activa</span>
-        <span class="session-value" id="sessionName">Deriv Synthetic Engine • 24/7</span>
+      <div class="signal-box">
+        <div id="dirPill" class="dir-pill wait">ESPERANDO DATOS</div>
+        <div id="probTxt" class="prob-txt">Probabilidad: --%</div>
       </div>
 
       <div class="modules-grid">
-        <div class="mod-card" id="mod-wavelet">
-          <span class="mod-check">✓</span>
-          <div class="mod-info">
-            <div class="mod-top"><span class="mod-name">Wavelet</span><span class="mod-vote" id="vote-wavelet">--</span></div>
-            <div class="mod-desc">EMA 9/21 Multi-resolución</div>
-          </div>
-        </div>
-
-        <div class="mod-card" id="mod-kalman">
-          <span class="mod-check">✓</span>
-          <div class="mod-info">
-            <div class="mod-top"><span class="mod-name">Kalman</span><span class="mod-vote" id="vote-kalman">--</span></div>
-            <div class="mod-desc">Filtro estado-espacio tick</div>
-          </div>
-        </div>
-
-        <div class="mod-card" id="mod-pacf">
-          <span class="mod-check">✓</span>
-          <div class="mod-info">
-            <div class="mod-top"><span class="mod-name">PACF</span><span class="mod-vote" id="vote-pacf">--</span></div>
-            <div class="mod-desc">Autocorrelación velas</div>
-          </div>
-        </div>
-
-        <div class="mod-card" id="mod-garch">
-          <span class="mod-check">✓</span>
-          <div class="mod-info">
-            <div class="mod-top"><span class="mod-name">GARCH(1,1)</span><span class="mod-vote" id="vote-garch">--</span></div>
-            <div class="mod-desc">Varianza condicional</div>
-          </div>
-        </div>
-
-        <div class="mod-card" id="mod-cusum">
-          <span class="mod-check">✓</span>
-          <div class="mod-info">
-            <div class="mod-top"><span class="mod-name">CUSUM</span><span class="mod-vote" id="vote-cusum">--</span></div>
-            <div class="mod-desc">Ruptura y cambio régimen</div>
-          </div>
-        </div>
-
-        <div class="mod-card" id="mod-mad">
-          <span class="mod-check">✓</span>
-          <div class="mod-info">
-            <div class="mod-top"><span class="mod-name">MAD</span><span class="mod-vote" id="vote-mad">--</span></div>
-            <div class="mod-desc">Filtro ruido y mechas</div>
-          </div>
-        </div>
-
-        <div class="mod-card" id="mod-ewma">
-          <span class="mod-check">✓</span>
-          <div class="mod-info">
-            <div class="mod-top"><span class="mod-name">EWMA</span><span class="mod-vote" id="vote-ewma">--</span></div>
-            <div class="mod-desc">RSI(7) ponderado</div>
-          </div>
-        </div>
-
-        <div class="mod-card" id="mod-mtf">
-          <span class="mod-check">✓</span>
-          <div class="mod-info">
-            <div class="mod-top"><span class="mod-name">MTF</span><span class="mod-vote" id="vote-mtf">--</span></div>
-            <div class="mod-desc">Coherencia M1 vs M5</div>
-          </div>
-        </div>
+        <div class="mod-card" id="m-wavelet"><span>Wavelet</span><span class="mod-vote" id="v-wavelet">--</span></div>
+        <div class="mod-card" id="m-kalman"><span>Kalman</span><span class="mod-vote" id="v-kalman">--</span></div>
+        <div class="mod-card" id="m-pacf"><span>PACF</span><span class="mod-vote" id="v-pacf">--</span></div>
+        <div class="mod-card" id="m-garch"><span>GARCH(1,1)</span><span class="mod-vote" id="v-garch">--</span></div>
+        <div class="mod-card" id="m-cusum"><span>CUSUM</span><span class="mod-vote" id="v-cusum">--</span></div>
+        <div class="mod-card" id="m-mad"><span>MAD</span><span class="mod-vote" id="v-mad">--</span></div>
+        <div class="mod-card" id="m-ewma"><span>EWMA</span><span class="mod-vote" id="v-ewma">--</span></div>
+        <div class="mod-card" id="m-mtf"><span>MTF</span><span class="mod-vote" id="v-mtf">--</span></div>
       </div>
 
-      <div class="action-banner" id="analyzeBtn">
-        <div class="banner-left">
-          <div class="radar-icon"><div class="radar-dot"></div></div>
-          <div class="banner-texts">
-            <h4 id="bannerTitle">Analizar Entrada Ahora</h4>
-            <p id="bannerSub">Escaneo en tiempo real sobre Deriv M1</p>
-          </div>
-        </div>
-        <div style="font-size: 16px; color: #ddd6fe;">⚡</div>
-      </div>
+      <button class="btn-refresh" id="btnStart">Reconectar / Cargar Velas</button>
     </div>
-
-    <div id="viewHistory" class="panel-overlay">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3 style="font-size:15px;">Historial de Señales</h3>
-        <button id="clearHistBtn" style="background:none; border:none; color:#a78bfa; font-size:12px;">Limpiar</button>
-      </div>
-      <div id="historyList" style="display:flex; flex-direction:column; gap:8px;">
-        <p style="font-size:12px; color:var(--text-muted);">Aún no se han generado señales.</p>
-      </div>
-    </div>
-
-    <div id="viewHelp" class="panel-overlay">
-      <h3 style="font-size:15px;">Diagnóstico de Conexión Deriv</h3>
-      <p style="font-size:12px; color:#d1d5db; line-height:1.5;">
-        • Si aparece <strong>código 1006</strong>, prueba cambiar entre Wi-Fi y datos móviles, o desactiva VPN/DNS privado.<br><br>
-        • Selecciona el par o índice en el desplegable superior y espera los ticks reales antes de tomar una entrada a 1 minuto.
-      </p>
-    </div>
-  </div>
-
-  <div class="bottom-nav">
-    <div class="nav-item active" data-tab="signal"><span>⇄</span><span>Signal</span></div>
-    <div class="nav-item" data-tab="history"><span>☰</span><span>Historial</span></div>
-    <div class="nav-item" data-tab="help"><span>ⓘ</span><span>Estrategia</span></div>
   </div>
 
   <script>
-    const DERIV_ENDPOINTS = [
+    const $ = id => document.getElementById(id);
+
+    const TFS = { "1min": 60, "5min": 300, "15min": 900 };
+    const HT = { "1min": [300, 900], "5min": [900, 3600], "15min": [3600, 14400] };
+    const ENDPOINTS = [
+      "wss://api.derivws.com/trading/v1/options/ws/public",
       "wss://ws.derivws.com/websockets/v3?app_id=1089",
       "wss://ws.binaryws.com/websockets/v3?app_id=1089"
     ];
 
-    let endpointIndex = 0;
-    let ws = null;
-    let pingTimer = null;
-    let reconnectTimer = null;
-    let failCount = 0;
+    let pair = { sym: "R_100", name: "Volatility 100 Index" };
+    let ws = null, gen = 0, reqId = 0, pend = {}, busy = false;
+    let candles = [], htf = [[], []];
 
-    let currentSymbol = "R_100";
-    let candles = [];
-    let recentTicks = [];
-    let tickCount = 0;
-    let signalHistory = [];
-    let lastSignalEpoch = 0;
+    const badge = (t, ok = true) => {
+      $("badge").textContent = t;
+      $("badge").classList.toggle("bad", !ok);
+    };
 
-    const wsDot = document.getElementById("wsDot");
-    const wsText = document.getElementById("wsText");
-    const livePriceEl = document.getElementById("livePrice");
-    const tickCounterEl = document.getElementById("tickCounter");
+    const toC = c => ({
+      t: +c.epoch,
+      open: +c.open,
+      high: +c.high,
+      low: +c.low,
+      close: +c.close
+    });
 
-    function getDecimals(sym) {
-      if (sym.includes("JPY")) return 3;
-      if (sym.startsWith("frx")) return 5;
-      return 2;
-    }
-
-    function connectDeriv(manual = false) {
-      clearTimeout(reconnectTimer);
-      clearInterval(pingTimer);
-      if (manual) {
-        failCount = 0;
-        endpointIndex = 0;
-      }
-
-      if (ws) {
-        ws.onopen = null;
-        ws.onmessage = null;
-        ws.onerror = null;
-        ws.onclose = null;
-        try { ws.close(); } catch (e) {}
-      }
-
-      const url = DERIV_ENDPOINTS[endpointIndex % DERIV_ENDPOINTS.length];
-      wsDot.className = "dot";
-      wsText.textContent = `Conectando a Deriv (${(endpointIndex % DERIV_ENDPOINTS.length) + 1}/${DERIV_ENDPOINTS.length})...`;
-      document.getElementById("scanTitle").textContent = "Conectando a Deriv";
-      document.getElementById("scanSubtitle").textContent = "Abriendo canal WebSocket en vivo...";
-
-      try {
-        ws = new WebSocket(url);
-      } catch (err) {
-        handleFailure("Error WebSocket");
-        return;
-      }
-
-      ws.onopen = () => {
-        failCount = 0;
-        wsDot.className = "dot connected";
-        wsText.textContent = "Deriv Conectado • En vivo";
-        document.getElementById("scanTitle").textContent = "Preparando tu señal";
-        document.getElementById("scanSubtitle").textContent = "Leyendo velas M1 reales de Deriv...";
-        subscribeSymbol(currentSymbol);
-
-        pingTimer = setInterval(() => {
-          if (ws && ws.readyState === WebSocket.OPEN) {
-            ws.send(JSON.stringify({ ping: 1 }));
+    function send(o) {
+      return new Promise((res, rej) => {
+        if (!ws || ws.readyState !== 1) return rej(new Error("sin conexión"));
+        const id = ++reqId;
+        o.req_id = id;
+        pend[id] = res;
+        ws.send(JSON.stringify(o));
+        setTimeout(() => {
+          if (pend[id]) {
+            delete pend[id];
+            rej(new Error("Deriv no respondió a tiempo"));
           }
-        }, 25000);
-      };
+        }, 12000);
+      });
+    }
 
-      ws.onmessage = (event) => {
-        const data = JSON.parse(event.data);
-
-        if (data.error) {
-          wsDot.className = "dot error";
-          const msg = data.error.message || "Mercado no disponible";
-          wsText.textContent = `Deriv: ${msg}`;
-          document.getElementById("scanTitle").textContent = "Activo no disponible";
-          document.getElementById("scanSubtitle").textContent = `${msg}. Selecciona otro par o índice.`;
-          return;
+    function connect(url) {
+      return new Promise((resolve, reject) => {
+        const my = gen;
+        let opened = false, done = false, w;
+        try {
+          w = new WebSocket(url);
+        } catch (e) {
+          return reject(new Error("el navegador bloqueó la conexión"));
         }
+        ws = w;
+        const fail = m => {
+          if (done) return;
+          done = true;
+          clearTimeout(tm);
+          try { w.close(); } catch (e) {}
+          reject(new Error(m));
+        };
+        const tm = setTimeout(() => fail("tiempo agotado"), 7000);
 
-        if (data.candles) {
-          candles = data.candles.map(c => ({
-            epoch: c.epoch,
-            open: parseFloat(c.open),
-            high: parseFloat(c.high),
-            low: parseFloat(c.low),
-            close: parseFloat(c.close)
-          }));
-          recentTicks = candles.slice(-25).map(c => c.close);
-          runQuantEngine(false);
-        }
-
-        if (data.ohlc) {
-          const o = data.ohlc;
-          const price = parseFloat(o.close);
-          const epoch = parseInt(o.open_time);
-
-          tickCount++;
-          tickCounterEl.textContent = `Deriv Live (${tickCount} ticks)`;
-          livePriceEl.textContent = price.toFixed(getDecimals(currentSymbol));
-
-          recentTicks.push(price);
-          if (recentTicks.length > 60) recentTicks.shift();
-
-          const updatedCandle = {
-            epoch,
-            open: parseFloat(o.open),
-            high: parseFloat(o.high),
-            low: parseFloat(o.low),
-            close: price
-          };
-
-          if (candles.length > 0 && candles[candles.length - 1].epoch === epoch) {
-            candles[candles.length - 1] = updatedCandle;
-          } else {
-            candles.push(updatedCandle);
-            if (candles.length > 80) candles.shift();
+        w.onopen = () => {
+          if (done) return;
+          opened = true;
+          done = true;
+          clearTimeout(tm);
+          resolve();
+        };
+        w.onerror = () => fail("conexión rechazada");
+        w.onclose = () => {
+          if (!opened) fail("conexión cerrada");
+          else if (my === gen) badge("DESCONECTADO", false);
+        };
+        w.onmessage = e => {
+          if (my !== gen) return;
+          const m = JSON.parse(e.data);
+          if (m.req_id && pend[m.req_id]) {
+            const f = pend[m.req_id];
+            delete pend[m.req_id];
+            f(m);
           }
-
-          runQuantEngine(false);
-        }
-      };
-
-      ws.onerror = () => {
-        wsDot.className = "dot error";
-        wsText.textContent = "Fallo al conectar con Deriv";
-      };
-
-      ws.onclose = (ev) => {
-        clearInterval(pingTimer);
-        const codeText = ev && ev.code ? `código ${ev.code}` : "cerrado";
-        handleFailure(`Desconectado de Deriv (${codeText})`);
-      };
+          if (!busy && m.msg_type === "ohlc" && m.ohlc && candles.length) {
+            const o = m.ohlc;
+            const c = {
+              t: +o.open_time,
+              open: +o.open,
+              high: +o.high,
+              low: +o.low,
+              close: +o.close
+            };
+            const last = candles[candles.length - 1];
+            if (c.t === last.t) {
+              candles[candles.length - 1] = c;
+              render();
+            } else if (c.t > last.t) {
+              candles.push(c);
+              if (candles.length > 520) candles.shift();
+              render();
+            }
+          }
+        };
+      });
     }
 
-    function handleFailure(reason) {
-      failCount++;
-      endpointIndex++;
-      wsDot.className = "dot error";
-      wsText.textContent = `${reason} • Reintentando...`;
-      document.getElementById("scanTitle").textContent = "Sin conexión en vivo con Deriv";
-      document.getElementById("scanSubtitle").textContent = "Revisa tu red o VPN y pulsa Reconectar.";
-
-      const delay = Math.min(12000, 3000 * Math.min(failCount, 4));
-      reconnectTimer = setTimeout(() => connectDeriv(false), delay);
-    }
-
-    function subscribeSymbol(symbol) {
-      if (!ws || ws.readyState !== WebSocket.OPEN) return;
-      candles = [];
-      recentTicks = [];
-      tickCount = 0;
-      livePriceEl.textContent = "---.----";
-      tickCounterEl.textContent = "Deriv Live (0 ticks)";
-      resetUI();
-      ws.send(JSON.stringify({ forget_all: ["ticks", "candles"] }));
-      ws.send(JSON.stringify({
-        ticks_history: symbol,
-        adjust_start_time: 1,
-        count: 60,
-        end: "latest",
-        granularity: 60,
+    async function loadHistory(sub) {
+      const tfk = $("tf").value;
+      const q = (g, n) => ({
+        ticks_history: pair.sym,
         style: "candles",
-        subscribe: 1
-      }));
-      updateSessionLabel(symbol);
+        granularity: g,
+        count: n,
+        end: "latest",
+        adjust_start_time: 1
+      });
+      const r1 = q(TFS[tfk], 500);
+      if (sub) r1.subscribe = 1;
+
+      const [m, a, b] = await Promise.all([
+        send(r1),
+        send(q(HT[tfk][0], 300)).catch(() => ({})),
+        send(q(HT[tfk][1], 300)).catch(() => ({}))
+      ]);
+
+      if (m.error) throw new Error(m.error.message || "Deriv devolvió un error");
+      if (!m.candles || !m.candles.length) throw new Error("Sin velas para este par (¿mercado cerrado?)");
+
+      candles = m.candles.map(toC);
+      htf = [
+        a.candles ? a.candles.map(toC) : [],
+        b.candles ? b.candles.map(toC) : []
+      ];
+      render();
+      badge("DERIV EN VIVO");
+      $("feed").textContent = "Velas de " + pair.name + " desde Deriv · " + new Date().toLocaleTimeString();
     }
 
-    function updateSessionLabel(sym) {
-      const el = document.getElementById("sessionName");
-      if (sym.startsWith("frx")) {
-        const h = new Date().getUTCHours();
-        if (h >= 12 && h <= 20) el.textContent = "London - New York Overlap";
-        else if (h >= 7 && h < 12) el.textContent = "Europe - London Session";
-        else el.textContent = "Pacific - Sydney - Asia - Tokyo";
-      } else {
-        el.textContent = "Deriv Synthetic Engine • 24/7";
+    function stop() {
+      gen++;
+      pend = {};
+      busy = false;
+      if (ws) {
+        try { ws.close(); } catch (e) {}
+        ws = null;
       }
     }
 
-    function calcEMA(values, period) {
-      const k = 2 / (period + 1);
-      let ema = values[0];
-      for (let i = 1; i < values.length; i++) ema = values[i] * k + ema * (1 - k);
-      return ema;
-    }
+    async function start() {
+      stop();
+      const my = gen;
+      candles = [];
+      htf = [[], []];
+      render();
+      badge("CONECTANDO", false);
+      const errs = [];
 
-    function calcRSI(closes, period = 7) {
-      if (closes.length < period + 1) return 50;
-      let gains = 0, losses = 0;
-      for (let i = closes.length - period; i < closes.length; i++) {
-        const diff = closes[i] - closes[i - 1];
-        if (diff >= 0) gains += diff;
-        else losses -= diff;
+      for (let i = 0; i < ENDPOINTS.length; i++) {
+        $("feed").textContent = "Conectando con Deriv, servidor " + (i + 1) + " de " + ENDPOINTS.length + "…";
+        try {
+          await connect(ENDPOINTS[i]);
+          await loadHistory(true);
+          if (my !== gen) return;
+          return;
+        } catch (e) {
+          if (my !== gen) return;
+          errs.push("servidor " + (i + 1) + ": " + e.message);
+          if (ws) {
+            ws.onclose = null;
+            try { ws.close(); } catch (x) {}
+          }
+        }
       }
-      if (losses === 0) return 100;
-      const rs = (gains / period) / (losses / period);
-      return 100 - (100 / (1 + rs));
+
+      badge("ERROR DE RED", false);
+      $("feed").textContent = "No se pudo cargar. " + errs.join(" · ");
     }
 
-    function kalmanFilter(data) {
-      let x = data[0], p = 1.0;
-      const q = 0.05, r = 0.25;
-      for (let i = 1; i < data.length; i++) {
-        p = p + q;
-        const k = p / (p + r);
-        x = x + k * (data[i] - x);
-        p = (1 - k) * p;
-      }
-      return x;
+    function ema(arr, p) {
+      const k = 2 / (p + 1);
+      let v = arr[0];
+      for (let i = 1; i < arr.length; i++) v = arr[i] * k + v * (1 - k);
+      return v;
     }
 
-    function runQuantEngine(forceTrigger = false) {
-      if (candles.length < 25) return;
-      const closes = candles.map(c => c.close);
-      const last = candles[candles.length - 1];
-      const prev = candles[candles.length - 2];
-      const prev2 = candles[candles.length - 3];
-
-      let bullScore = 0, bearScore = 0;
-
-      const ema9 = calcEMA(closes.slice(-15), 9);
-      const ema21 = calcEMA(closes.slice(-30), 21);
-      const waveletDir = ema9 > ema21 ? 1 : -1;
-      setModuleUI("wavelet", waveletDir);
-      waveletDir > 0 ? bullScore += 1.4 : bearScore += 1.4;
-
-      const kEstimate = kalmanFilter(recentTicks.slice(-20));
-      const kalmanDir = last.close >= kEstimate ? 1 : -1;
-      setModuleUI("kalman", kalmanDir);
-      kalmanDir > 0 ? bullScore += 1.1 : bearScore += 1.1;
-
-      const r1 = prev.close - prev.open;
-      const r2 = prev2.close - prev2.open;
-      const pacfDir = (r1 + r2 * 0.6) >= 0 ? 1 : -1;
-      setModuleUI("pacf", pacfDir);
-      pacfDir > 0 ? bullScore += 1.0 : bearScore += 1.0;
-
-      const ranges = candles.slice(-15).map(c => c.high - c.low);
-      const avgRange = ranges.reduce((a, b) => a + b, 0) / ranges.length;
-      const curRange = last.high - last.low;
-      const healthyVol = curRange > avgRange * 0.35 && curRange < avgRange * 2.8;
-      const garchDir = healthyVol ? (last.close >= last.open ? 1 : -1) : 0;
-      setModuleUI("garch", garchDir, healthyVol ? null : "RUIDO");
-      if (garchDir > 0) bullScore += 1.2;
-      if (garchDir < 0) bearScore += 1.2;
-
-      const recentHigh = Math.max(...candles.slice(-9, -1).map(c => c.high));
-      const recentLow = Math.min(...candles.slice(-9, -1).map(c => c.low));
-      const cusumDir = last.close > recentHigh ? 1 : (last.close < recentLow ? -1 : (last.close > prev.close ? 1 : -1));
-      setModuleUI("cusum", cusumDir);
-      cusumDir > 0 ? bullScore += 1.3 : bearScore += 1.3;
-
-      const upperWick = last.high - Math.max(last.open, last.close);
-      const lowerWick = Math.min(last.open, last.close) - last.low;
-      const madDir = lowerWick > upperWick ? 1 : -1;
-      setModuleUI("mad", madDir);
-      madDir > 0 ? bullScore += 1.0 : bearScore += 1.0;
-
-      const rsi = calcRSI(closes, 7);
-      const ewmaDir = rsi > 78 ? -1 : (rsi < 22 ? 1 : (rsi >= 50 ? 1 : -1));
-      setModuleUI("ewma", ewmaDir, `RSI ${Math.round(rsi)}`);
-      ewmaDir > 0 ? bullScore += 1.3 : bearScore += 1.3;
-
-      const m5Open = candles[candles.length - 5].open;
-      const mtfDir = last.close >= m5Open ? 1 : -1;
-      setModuleUI("mtf", mtfDir);
-      mtfDir > 0 ? bullScore += 1.4 : bearScore += 1.4;
-
-      const totalWeight = bullScore + bearScore;
-      const dominantScore = Math.max(bullScore, bearScore);
-      const direction = bullScore >= bearScore ? "UP" : "DOWN";
-      const rawRatio = totalWeight > 0 ? (dominantScore / totalWeight) : 0.5;
-      const probability = Math.min(94, Math.max(55, Math.round(50 + (rawRatio - 0.5) * 92)));
-
-      const secondsLeft = 60 - (Math.floor(Date.now() / 1000) % 60);
-      const isGoodEntryWindow = secondsLeft >= 42 || secondsLeft <= 8;
-
-      if (forceTrigger || (probability >= 80 && healthyVol && isGoodEntryWindow && last.epoch !== lastSignalEpoch)) {
-        lastSignalEpoch = last.epoch;
-        displaySignal(direction, probability, secondsLeft);
-      }
-    }
-
-    function setModuleUI(id, dir, customText = null) {
-      const card = document.getElementById(`mod-${id}`);
-      const vote = document.getElementById(`vote-${id}`);
+    function setMod(id, dir, tag) {
+      const card = $("m-" + id);
+      const vote = $("v-" + id);
       card.classList.remove("bull", "bear");
       if (dir > 0) {
         card.classList.add("bull");
-        vote.textContent = customText || "CALL ▲";
+        vote.textContent = tag || "SUBE ▲";
       } else if (dir < 0) {
         card.classList.add("bear");
-        vote.textContent = customText || "PUT ▼";
+        vote.textContent = tag || "BAJA ▼";
       } else {
-        vote.textContent = customText || "NEUTRO";
+        vote.textContent = tag || "NEUTRO";
       }
     }
 
-    function displaySignal(direction, probability, secondsLeft) {
-      document.getElementById("scanningState").style.display = "none";
-      const resBox = document.getElementById("signalResult");
-      const badge = document.getElementById("directionBadge");
-      const probText = document.getElementById("probText");
-      const probBar = document.getElementById("probBar");
-      const advice = document.getElementById("entryAdvice");
-
-      resBox.classList.add("active");
-      if (direction === "UP") {
-        badge.className = "direction-badge up";
-        badge.innerHTML = "▲ SUBE (CALL)";
-        probBar.style.background = "var(--green)";
-      } else {
-        badge.className = "direction-badge down";
-        badge.innerHTML = "▼ BAJA (PUT)";
-        probBar.style.background = "var(--red)";
-      }
-
-      probText.textContent = `${probability}%`;
-      probBar.style.width = `${probability}%`;
-      advice.textContent = probability >= 80
-        ? `Alta Confluencia (${probability}%) • Operar a 1 Minuto`
-        : `Confluencia Moderada (${probability}%) • Confirmar vela`;
-
-      document.getElementById("bannerTitle").textContent = "Señal Activa • Recalcular";
-      document.getElementById("bannerSub").textContent = `Último análisis (${secondsLeft}s vela)`;
-
-      const selectedLabel = document.getElementById("symbolSelect").selectedOptions[0].textContent;
-      const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      signalHistory.unshift({ symbol: selectedLabel, direction, probability, time: timeStr });
-      if (signalHistory.length > 20) signalHistory.pop();
-      renderHistory();
-    }
-
-    function resetUI() {
-      document.getElementById("scanningState").style.display = "block";
-      document.getElementById("signalResult").classList.remove("active");
-      document.getElementById("scanTitle").textContent = "Preparando tu señal";
-      document.getElementById("scanSubtitle").textContent = "Buscando entrada óptima en M1...";
-    }
-
-    function renderHistory() {
-      const list = document.getElementById("historyList");
-      if (!signalHistory.length) {
-        list.innerHTML = `<p style="font-size:12px; color:var(--text-muted);">Aún no se han generado señales.</p>`;
+    function render() {
+      $("candleCount").textContent = candles.length;
+      if (!candles.length) {
+        $("lastPrice").textContent = "---.----";
+        $("dirPill").className = "dir-pill wait";
+        $("dirPill").textContent = "ESPERANDO DATOS";
+        $("probTxt").textContent = "Probabilidad: --%";
         return;
       }
-      list.innerHTML = signalHistory.map(item => `
-        <div class="history-item">
-          <div>
-            <strong>${item.symbol}</strong>
-            <div style="font-size:10px; color:var(--text-muted);">${item.time} • M1</div>
-          </div>
-          <div style="text-align:right;">
-            <span style="font-weight:800; color:${item.direction === "UP" ? "var(--green)" : "var(--red)"};">
-              ${item.direction === "UP" ? "▲ SUBE" : "▼ BAJA"}
-            </span>
-            <div style="font-size:11px; color:#d1d5db;">Prob: ${item.probability}%</div>
-          </div>
-        </div>
-      `).join("");
+
+      const last = candles[candles.length - 1];
+      const prev = candles[Math.max(0, candles.length - 2)];
+      $("lastPrice").textContent = last.close.toFixed(pair.sym.startsWith("frx") ? 5 : 2);
+
+      if (candles.length < 25) return;
+
+      const closes = candles.map(c => c.close);
+      let bull = 0, bear = 0;
+
+      const dWavelet = ema(closes.slice(-20), 9) >= ema(closes.slice(-30), 21) ? 1 : -1;
+      setMod("wavelet", dWavelet);
+      dWavelet > 0 ? bull += 1.4 : bear += 1.4;
+
+      const dKalman = last.close >= ema(closes.slice(-12), 5) ? 1 : -1;
+      setMod("kalman", dKalman);
+      dKalman > 0 ? bull += 1.1 : bear += 1.1;
+
+      const dPacf = (prev.close - prev.open) >= 0 ? 1 : -1;
+      setMod("pacf", dPacf);
+      dPacf > 0 ? bull += 1.0 : bear += 1.0;
+
+      const ranges = candles.slice(-15).map(c => c.high - c.low);
+      const avgR = ranges.reduce((a, b) => a + b, 0) / ranges.length;
+      const curR = last.high - last.low;
+      const okVol = curR > avgR * 0.3 && curR < avgR * 3.0;
+      const dGarch = okVol ? (last.close >= last.open ? 1 : -1) : 0;
+      setMod("garch", dGarch, okVol ? null : "RUIDO");
+      if (dGarch > 0) bull += 1.2;
+      if (dGarch < 0) bear += 1.2;
+
+      const hi8 = Math.max(...candles.slice(-9, -1).map(c => c.high));
+      const lo8 = Math.min(...candles.slice(-9, -1).map(c => c.low));
+      const dCusum = last.close > hi8 ? 1 : (last.close < lo8 ? -1 : (last.close >= prev.close ? 1 : -1));
+      setMod("cusum", dCusum);
+      dCusum > 0 ? bull += 1.3 : bear += 1.3;
+
+      const upW = last.high - Math.max(last.open, last.close);
+      const loW = Math.min(last.open, last.close) - last.low;
+      const dMad = loW >= upW ? 1 : -1;
+      setMod("mad", dMad);
+      dMad > 0 ? bull += 1.0 : bear += 1.0;
+
+      const dEwma = last.close >= ema(closes.slice(-10), 7) ? 1 : -1;
+      setMod("ewma", dEwma);
+      dEwma > 0 ? bull += 1.2 : bear += 1.2;
+
+      const htf0 = htf[0] && htf[0].length ? htf[0][htf[0].length - 1] : null;
+      const dMtf = htf0 ? (htf0.close >= htf0.open ? 1 : -1) : (last.close >= candles[candles.length - 5].open ? 1 : -1);
+      setMod("mtf", dMtf);
+      dMtf > 0 ? bull += 1.4 : bear += 1.4;
+
+      const total = bull + bear;
+      const isUp = bull >= bear;
+      const ratio = total > 0 ? Math.max(bull, bear) / total : 0.5;
+      const prob = Math.min(94, Math.max(55, Math.round(50 + (ratio - 0.5) * 90)));
+
+      const pill = $("dirPill");
+      if (isUp) {
+        pill.className = "dir-pill up";
+        pill.textContent = "▲ SUBE";
+      } else {
+        pill.className = "dir-pill down";
+        pill.textContent = "▼ BAJA";
+      }
+      $("probTxt").textContent = "Probabilidad: " + prob + "%";
     }
 
-    setInterval(() => {
-      const sec = 60 - new Date().getSeconds();
-      document.getElementById("candleTimer").textContent = `00:${sec < 10 ? "0" + sec : sec}`;
-    }, 500);
-
-    document.getElementById("symbolSelect").addEventListener("change", (e) => {
-      currentSymbol = e.target.value;
-      lastSignalEpoch = 0;
-      if (ws && ws.readyState === WebSocket.OPEN) {
-        subscribeSymbol(currentSymbol);
-      } else {
-        connectDeriv(true);
-      }
+    $("pairSelect").addEventListener("change", e => {
+      const [sym, name] = e.target.value.split("|");
+      pair = { sym, name };
+      start();
     });
 
-    document.getElementById("retryBtn").addEventListener("click", () => {
-      connectDeriv(true);
+    $("tf").addEventListener("change", () => {
+      start();
     });
 
-    document.getElementById("analyzeBtn").addEventListener("click", () => {
-      if (candles.length < 25) return;
-      resetUI();
-      document.getElementById("scanTitle").textContent = "Ejecutando 8 modelos...";
-      setTimeout(() => runQuantEngine(true), 450);
+    $("btnStart").addEventListener("click", () => {
+      start();
     });
 
-    document.getElementById("clearHistBtn").addEventListener("click", () => {
-      signalHistory = [];
-      renderHistory();
-    });
-
-    document.querySelectorAll(".nav-item").forEach(item => {
-      item.addEventListener("click", () => {
-        document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
-        item.classList.add("active");
-        const tab = item.dataset.tab;
-        document.getElementById("viewSignal").style.display = tab === "signal" ? "flex" : "none";
-        document.getElementById("viewHistory").classList.toggle("visible", tab === "history");
-        document.getElementById("viewHelp").classList.toggle("visible", tab === "help");
-      });
-    });
-
-    connectDeriv(true);
+    start();
   </script>
 </body>
 </html>
