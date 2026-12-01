@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Meta Trading AI - Deriv M1</title>
+  <title>Meta Trading AI - Deriv M1 Analyzer</title>
   <style>
     :root {
       --bg-main: #09080f;
@@ -33,7 +33,7 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding-bottom: 32px;
+      padding-bottom: 78px;
     }
 
     .app-container {
@@ -49,6 +49,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding: 4px 0;
     }
 
     .brand {
@@ -72,14 +73,33 @@
 
     .brand-title { font-size: 16px; font-weight: 700; }
 
+    .badge-ultra {
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.25), rgba(109, 40, 217, 0.35));
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      color: #ddd6fe;
+      padding: 5px 11px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+    }
+
     #badge {
       background: rgba(16, 185, 129, 0.16);
       border: 1px solid rgba(16, 185, 129, 0.45);
       color: #6ee7b7;
-      padding: 5px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
+      flex-shrink: 0;
     }
 
     #badge.bad {
@@ -91,8 +111,11 @@
     #feed {
       font-size: 11px;
       color: var(--text-muted);
-      line-height: 1.4;
-      word-break: break-word;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+      min-width: 0;
     }
 
     .main-card {
@@ -106,22 +129,36 @@
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
     }
 
-    .controls-row {
+    .asset-bar {
       display: flex;
-      gap: 8px;
+      justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
-    select {
+    .asset-select-wrap {
       flex: 1;
+      position: relative;
+      z-index: 5;
+    }
+
+    select#symbolSelect,
+    select#tf {
+      -webkit-appearance: menulist;
+      appearance: menulist;
       background-color: #1c182e;
-      border: 1px solid rgba(167, 139, 250, 0.45);
-      color: #fff;
+      border: 1px solid rgba(167, 139, 250, 0.5);
+      color: #ffffff;
       padding: 10px;
       border-radius: 12px;
       font-size: 13px;
       font-weight: 700;
       outline: none;
+      cursor: pointer;
+    }
+
+    select#symbolSelect {
+      width: 100%;
     }
 
     .price-strip {
@@ -130,11 +167,11 @@
       align-items: center;
       background: rgba(0, 0, 0, 0.28);
       border-radius: 12px;
-      padding: 10px 12px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
     }
 
-    .price-strip span {
+    .price-box span, .timer-box span {
       display: block;
       font-size: 10px;
       color: var(--text-muted);
@@ -142,54 +179,151 @@
     }
 
     .price-val {
-      font-size: 16px;
-      font-weight: 800;
+      font-size: 15px;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
       margin-top: 2px;
     }
 
-    .signal-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 14px;
-      text-align: center;
+    .timer-box { text-align: right; }
+
+    .timer-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: #c4b5fd;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .core-stage {
+      min-height: 175px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .atom-wrap {
+      width: 92px;
+      height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+    }
+
+    .atom-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 12px rgba(167, 139, 250, 0.7));
+      animation: pulseAtom 2.4s ease-in-out infinite;
+    }
+
+    .orbit { transform-origin: 50px 50px; }
+    .orbit-1 { animation: spin 5s linear infinite; }
+    .orbit-2 { animation: spinReverse 6s linear infinite; }
+    .orbit-3 { animation: spin 7s linear infinite; }
+
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    @keyframes spinReverse { 100% { transform: rotate(-360deg); } }
+    @keyframes pulseAtom {
+      0%, 100% { transform: scale(0.96); opacity: 0.9; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+
+    .stage-title { font-size: 15px; font-weight: 600; color: #fff; }
+    .stage-sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; max-width: 320px; }
+
+    .signal-result {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
       gap: 8px;
+      animation: fadeIn 0.35s ease;
     }
 
-    .dir-pill {
-      font-size: 24px;
+    .signal-result.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .direction-badge {
+      font-size: 28px;
       font-weight: 900;
-      padding: 8px 22px;
-      border-radius: 14px;
+      letter-spacing: 1px;
+      padding: 10px 26px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .dir-pill.up {
+    .direction-badge.up {
       background: var(--green-bg);
       color: var(--green);
       border: 1px solid rgba(16, 185, 129, 0.45);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.25);
     }
 
-    .dir-pill.down {
+    .direction-badge.down {
       background: var(--red-bg);
       color: var(--red);
       border: 1px solid rgba(239, 68, 68, 0.45);
+      box-shadow: 0 0 24px rgba(239, 68, 68, 0.25);
     }
 
-    .dir-pill.wait {
-      background: rgba(139, 92, 246, 0.15);
-      color: #ddd6fe;
-      border: 1px solid rgba(139, 92, 246, 0.35);
-      font-size: 16px;
+    .prob-meter {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 10px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .prob-txt {
-      font-size: 13px;
-      color: #e5e7eb;
+    .prob-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 6px;
     }
+
+    .prob-bar-bg {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .prob-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.5s ease;
+    }
+
+    .entry-advice {
+      font-size: 11px;
+      color: #d1d5db;
+      background: rgba(139, 92, 246, 0.14);
+      padding: 6px 12px;
+      border-radius: 8px;
+      width: 100%;
+    }
+
+    .session-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+    }
+
+    .session-label { color: var(--text-muted); }
+    .session-value { color: #e5e7eb; font-weight: 600; }
 
     .modules-grid {
       display: grid;
@@ -203,71 +337,178 @@
       border-radius: 12px;
       padding: 9px 10px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
+      align-items: flex-start;
+      gap: 8px;
     }
 
     .mod-card.bull { border-color: rgba(16, 185, 129, 0.35); }
     .mod-card.bear { border-color: rgba(239, 68, 68, 0.35); }
 
+    .mod-check {
+      font-size: 11px;
+      margin-top: 2px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .mod-card.bull .mod-check { color: var(--green); }
+    .mod-card.bear .mod-check { color: var(--red); }
+
+    .mod-info { flex: 1; min-width: 0; }
+
+    .mod-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mod-name { font-size: 12px; font-weight: 700; color: #f9fafb; }
+
     .mod-vote {
       font-size: 10px;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: rgba(255, 255, 255, 0.07);
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
     }
 
     .mod-card.bull .mod-vote { background: var(--green-bg); color: var(--green); }
     .mod-card.bear .mod-vote { background: var(--red-bg); color: var(--red); }
 
-    .btn-refresh {
-      width: 100%;
-      background: linear-gradient(90deg, #4c1d95, #2e1065);
+    .mod-desc {
+      font-size: 10px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .action-banner {
+      background: linear-gradient(90deg, #3b2667 0%, #261945 100%);
       border: 1px solid rgba(167, 139, 250, 0.45);
-      color: #fff;
-      padding: 12px;
       border-radius: 14px;
-      font-size: 13px;
-      font-weight: 700;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       cursor: pointer;
+    }
+
+    .banner-left { display: flex; align-items: center; gap: 10px; }
+
+    .radar-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #c4b5fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .radar-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #c4b5fd;
+      animation: ping 1.5s infinite;
+    }
+
+    @keyframes ping {
+      0% { transform: scale(0.8); opacity: 1; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+
+    .banner-texts h4 { font-size: 13px; font-weight: 700; color: #fff; }
+    .banner-texts p { font-size: 11px; color: #c4b5fd; margin-top: 1px; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0d0b14;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0 14px;
+      z-index: 50;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-item.active { color: #c4b5fd; }
+
+    .panel-overlay {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-overlay.visible { display: flex; }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      background: var(--bg-module);
+      border-radius: 10px;
+      font-size: 12px;
     }
   </style>
 </head>
 <body>
+
   <div class="app-container">
     <div class="top-bar">
       <div class="brand">
         <div class="brand-logo">M</div>
         <div class="brand-title">Meta Trading</div>
       </div>
-      <div id="badge" class="bad">CONECTANDO</div>
+      <div class="badge-ultra">⚛ Meta Ultra • Deriv</div>
     </div>
 
-    <div id="feed">Iniciando...</div>
+    <div class="status-row">
+      <span id="badge" class="bad">CONECTANDO</span>
+      <span id="feed">Iniciando...</span>
+    </div>
 
-    <div class="main-card">
-      <div class="controls-row">
-        <select id="pairSelect" aria-label="Activo Deriv">
-          <optgroup label="Sintéticos Deriv (24/7)">
-            <option value="R_100|Volatility 100 Index" selected>Volatility 100 Index</option>
-            <option value="R_75|Volatility 75 Index">Volatility 75 Index</option>
-            <option value="R_50|Volatility 50 Index">Volatility 50 Index</option>
-            <option value="R_25|Volatility 25 Index">Volatility 25 Index</option>
-            <option value="R_10|Volatility 10 Index">Volatility 10 Index</option>
-            <option value="1HZ100V|Volatility 100 (1s)">Volatility 100 (1s)</option>
-            <option value="BOOM1000|Boom 1000 Index">Boom 1000 Index</option>
-            <option value="CRASH1000|Crash 1000 Index">Crash 1000 Index</option>
-          </optgroup>
-          <optgroup label="Forex Deriv">
-            <option value="frxEURUSD|EUR/USD">EUR/USD</option>
-            <option value="frxGBPUSD|GBP/USD">GBP/USD</option>
-            <option value="frxUSDJPY|USD/JPY">USD/JPY</option>
-            <option value="frxGBPJPY|GBP/JPY">GBP/JPY</option>
-          </optgroup>
-        </select>
-
+    <div id="viewSignal" class="main-card">
+      <div class="asset-bar">
+        <div class="asset-select-wrap">
+          <select id="symbolSelect" aria-label="Seleccionar par o índice de Deriv">
+            <optgroup label="Sintéticos Deriv (24/7)">
+              <option value="R_100|Volatility 100 Index" selected>Volatility 100 Index</option>
+              <option value="R_75|Volatility 75 Index">Volatility 75 Index</option>
+              <option value="R_50|Volatility 50 Index">Volatility 50 Index</option>
+              <option value="R_25|Volatility 25 Index">Volatility 25 Index</option>
+              <option value="R_10|Volatility 10 Index">Volatility 10 Index</option>
+              <option value="1HZ100V|Volatility 100 (1s)">Volatility 100 (1s)</option>
+              <option value="BOOM1000|Boom 1000 Index">Boom 1000 Index</option>
+              <option value="CRASH1000|Crash 1000 Index">Crash 1000 Index</option>
+            </optgroup>
+            <optgroup label="Forex Deriv">
+              <option value="frxEURUSD|EUR/USD">EUR/USD</option>
+              <option value="frxGBPUSD|GBP/USD">GBP/USD</option>
+              <option value="frxUSDJPY|USD/JPY">USD/JPY</option>
+              <option value="frxGBPJPY|GBP/JPY">GBP/JPY</option>
+            </optgroup>
+          </select>
+        </div>
         <select id="tf" aria-label="Temporalidad">
           <option value="1min" selected>1min</option>
           <option value="5min">5min</option>
@@ -276,34 +517,153 @@
       </div>
 
       <div class="price-strip">
-        <div>
-          <span>Último Precio</span>
-          <div class="price-val" id="lastPrice">---.----</div>
+        <div class="price-box">
+          <span id="candleCountLabel">Velas Deriv (0)</span>
+          <div class="price-val" id="livePrice">---.----</div>
         </div>
-        <div style="text-align:right;">
-          <span>Velas Cargadas</span>
-          <div class="price-val" id="candleCount">0</div>
+        <div class="timer-box">
+          <span>Cierre Vela</span>
+          <div class="timer-val" id="candleTimer">00:60</div>
         </div>
       </div>
 
-      <div class="signal-box">
-        <div id="dirPill" class="dir-pill wait">ESPERANDO DATOS</div>
-        <div id="probTxt" class="prob-txt">Probabilidad: --%</div>
+      <div class="core-stage">
+        <div id="scanningState">
+          <div class="atom-wrap">
+            <svg class="atom-svg" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="6" fill="#fff" />
+              <ellipse class="orbit orbit-1" cx="50" cy="50" rx="40" ry="15" fill="none" stroke="#c4b5fd" stroke-width="2.2" />
+              <ellipse class="orbit orbit-2" cx="50" cy="50" rx="40" ry="15" transform="rotate(60 50 50)" fill="none" stroke="#a78bfa" stroke-width="2.2" />
+              <ellipse class="orbit orbit-3" cx="50" cy="50" rx="40" ry="15" transform="rotate(120 50 50)" fill="none" stroke="#8b5cf6" stroke-width="2.2" />
+            </svg>
+          </div>
+          <div class="stage-title" id="scanTitle">Preparando tu señal</div>
+          <div class="stage-sub" id="scanSubtitle">Esperando flujo de velas desde Deriv...</div>
+        </div>
+
+        <div id="signalResult" class="signal-result">
+          <div id="directionBadge" class="direction-badge up">▲ SUBE (CALL)</div>
+          <div class="prob-meter">
+            <div class="prob-header">
+              <span style="color: var(--text-muted);">Probabilidad Cuántica</span>
+              <strong id="probText" style="color: #fff;">85%</strong>
+            </div>
+            <div class="prob-bar-bg">
+              <div id="probBar" class="prob-bar-fill" style="width: 85%; background: var(--green);"></div>
+            </div>
+          </div>
+          <div class="entry-advice" id="entryAdvice">
+            Expiración: 1 Minuto • Entra en apertura o leve retroceso
+          </div>
+        </div>
+      </div>
+
+      <div class="session-row">
+        <span class="session-label">◉ Sesión Activa</span>
+        <span class="session-value" id="sessionName">Deriv Synthetic Engine • 24/7</span>
       </div>
 
       <div class="modules-grid">
-        <div class="mod-card" id="m-wavelet"><span>Wavelet</span><span class="mod-vote" id="v-wavelet">--</span></div>
-        <div class="mod-card" id="m-kalman"><span>Kalman</span><span class="mod-vote" id="v-kalman">--</span></div>
-        <div class="mod-card" id="m-pacf"><span>PACF</span><span class="mod-vote" id="v-pacf">--</span></div>
-        <div class="mod-card" id="m-garch"><span>GARCH(1,1)</span><span class="mod-vote" id="v-garch">--</span></div>
-        <div class="mod-card" id="m-cusum"><span>CUSUM</span><span class="mod-vote" id="v-cusum">--</span></div>
-        <div class="mod-card" id="m-mad"><span>MAD</span><span class="mod-vote" id="v-mad">--</span></div>
-        <div class="mod-card" id="m-ewma"><span>EWMA</span><span class="mod-vote" id="v-ewma">--</span></div>
-        <div class="mod-card" id="m-mtf"><span>MTF</span><span class="mod-vote" id="v-mtf">--</span></div>
+        <div class="mod-card" id="mod-wavelet">
+          <span class="mod-check">✓</span>
+          <div class="mod-info">
+            <div class="mod-top"><span class="mod-name">Wavelet</span><span class="mod-vote" id="vote-wavelet">--</span></div>
+            <div class="mod-desc">EMA 9/21 Multi-resolución</div>
+          </div>
+        </div>
+
+        <div class="mod-card" id="mod-kalman">
+          <span class="mod-check">✓</span>
+          <div class="mod-info">
+            <div class="mod-top"><span class="mod-name">Kalman</span><span class="mod-vote" id="vote-kalman">--</span></div>
+            <div class="mod-desc">Filtro estado-espacio tick</div>
+          </div>
+        </div>
+
+        <div class="mod-card" id="mod-pacf">
+          <span class="mod-check">✓</span>
+          <div class="mod-info">
+            <div class="mod-top"><span class="mod-name">PACF</span><span class="mod-vote" id="vote-pacf">--</span></div>
+            <div class="mod-desc">Autocorrelación velas</div>
+          </div>
+        </div>
+
+        <div class="mod-card" id="mod-garch">
+          <span class="mod-check">✓</span>
+          <div class="mod-info">
+            <div class="mod-top"><span class="mod-name">GARCH(1,1)</span><span class="mod-vote" id="vote-garch">--</span></div>
+            <div class="mod-desc">Varianza condicional</div>
+          </div>
+        </div>
+
+        <div class="mod-card" id="mod-cusum">
+          <span class="mod-check">✓</span>
+          <div class="mod-info">
+            <div class="mod-top"><span class="mod-name">CUSUM</span><span class="mod-vote" id="vote-cusum">--</span></div>
+            <div class="mod-desc">Ruptura y cambio régimen</div>
+          </div>
+        </div>
+
+        <div class="mod-card" id="mod-mad">
+          <span class="mod-check">✓</span>
+          <div class="mod-info">
+            <div class="mod-top"><span class="mod-name">MAD</span><span class="mod-vote" id="vote-mad">--</span></div>
+            <div class="mod-desc">Filtro ruido y mechas</div>
+          </div>
+        </div>
+
+        <div class="mod-card" id="mod-ewma">
+          <span class="mod-check">✓</span>
+          <div class="mod-info">
+            <div class="mod-top"><span class="mod-name">EWMA</span><span class="mod-vote" id="vote-ewma">--</span></div>
+            <div class="mod-desc">RSI(7) ponderado</div>
+          </div>
+        </div>
+
+        <div class="mod-card" id="mod-mtf">
+          <span class="mod-check">✓</span>
+          <div class="mod-info">
+            <div class="mod-top"><span class="mod-name">MTF</span><span class="mod-vote" id="vote-mtf">--</span></div>
+            <div class="mod-desc">Coherencia M1 vs M5</div>
+          </div>
+        </div>
       </div>
 
-      <button class="btn-refresh" id="btnStart">Reconectar / Cargar Velas</button>
+      <div class="action-banner" id="analyzeBtn">
+        <div class="banner-left">
+          <div class="radar-icon"><div class="radar-dot"></div></div>
+          <div class="banner-texts">
+            <h4 id="bannerTitle">Analizar Entrada Ahora</h4>
+            <p id="bannerSub">Escaneo en tiempo real sobre Deriv</p>
+          </div>
+        </div>
+        <div style="font-size: 16px; color: #ddd6fe;">⚡</div>
+      </div>
     </div>
+
+    <div id="viewHistory" class="panel-overlay">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:15px;">Historial de Señales</h3>
+        <button id="clearHistBtn" style="background:none; border:none; color:#a78bfa; font-size:12px;">Limpiar</button>
+      </div>
+      <div id="historyList" style="display:flex; flex-direction:column; gap:8px;">
+        <p style="font-size:12px; color:var(--text-muted);">Aún no se han generado señales.</p>
+      </div>
+    </div>
+
+    <div id="viewHelp" class="panel-overlay">
+      <h3 style="font-size:15px;">Guía de Precisión M1 en Deriv</h3>
+      <p style="font-size:12px; color:#d1d5db; line-height:1.5;">
+        • Entra a 1 minuto cuando el reloj marque entre <strong>00:59 y 00:45</strong> y la probabilidad supere el <strong>78%</strong>.<br><br>
+        • Si el estado marca error de red o desconectado, pulsa el banner inferior para reintentar la conexión con Deriv.
+      </p>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item active" data-tab="signal"><span>⇄</span><span>Signal</span></div>
+    <div class="nav-item" data-tab="history"><span>☰</span><span>Historial</span></div>
+    <div class="nav-item" data-tab="help"><span>ⓘ</span><span>Estrategia</span></div>
   </div>
 
   <script>
@@ -320,6 +680,8 @@
     let pair = { sym: "R_100", name: "Volatility 100 Index" };
     let ws = null, gen = 0, reqId = 0, pend = {}, busy = false;
     let candles = [], htf = [[], []];
+    let signalHistory = [];
+    let lastSignalEpoch = 0;
 
     const badge = (t, ok = true) => {
       $("badge").textContent = t;
@@ -492,33 +854,32 @@
     }
 
     function setMod(id, dir, tag) {
-      const card = $("m-" + id);
-      const vote = $("v-" + id);
+      const card = $("mod-" + id);
+      const vote = $("vote-" + id);
       card.classList.remove("bull", "bear");
       if (dir > 0) {
         card.classList.add("bull");
-        vote.textContent = tag || "SUBE ▲";
+        vote.textContent = tag || "CALL ▲";
       } else if (dir < 0) {
         card.classList.add("bear");
-        vote.textContent = tag || "BAJA ▼";
+        vote.textContent = tag || "PUT ▼";
       } else {
         vote.textContent = tag || "NEUTRO";
       }
     }
 
-    function render() {
-      $("candleCount").textContent = candles.length;
+    function render(forceSignal = false) {
+      $("candleCountLabel").textContent = `Velas Deriv (${candles.length})`;
       if (!candles.length) {
-        $("lastPrice").textContent = "---.----";
-        $("dirPill").className = "dir-pill wait";
-        $("dirPill").textContent = "ESPERANDO DATOS";
-        $("probTxt").textContent = "Probabilidad: --%";
+        $("livePrice").textContent = "---.----";
+        $("scanningState").style.display = "block";
+        $("signalResult").classList.remove("active");
         return;
       }
 
       const last = candles[candles.length - 1];
       const prev = candles[Math.max(0, candles.length - 2)];
-      $("lastPrice").textContent = last.close.toFixed(pair.sym.startsWith("frx") ? 5 : 2);
+      $("livePrice").textContent = last.close.toFixed(pair.sym.startsWith("frx") ? 5 : 2);
 
       if (candles.length < 25) return;
 
@@ -572,29 +933,100 @@
       const ratio = total > 0 ? Math.max(bull, bear) / total : 0.5;
       const prob = Math.min(94, Math.max(55, Math.round(50 + (ratio - 0.5) * 90)));
 
-      const pill = $("dirPill");
-      if (isUp) {
-        pill.className = "dir-pill up";
-        pill.textContent = "▲ SUBE";
-      } else {
-        pill.className = "dir-pill down";
-        pill.textContent = "▼ BAJA";
+      if (forceSignal || (prob >= 78 && okVol && last.t !== lastSignalEpoch)) {
+        lastSignalEpoch = last.t;
+        $("scanningState").style.display = "none";
+        $("signalResult").classList.add("active");
+        const badgeEl = $("directionBadge");
+        if (isUp) {
+          badgeEl.className = "direction-badge up";
+          badgeEl.innerHTML = "▲ SUBE (CALL)";
+          $("probBar").style.background = "var(--green)";
+        } else {
+          badgeEl.className = "direction-badge down";
+          badgeEl.innerHTML = "▼ BAJA (PUT)";
+          $("probBar").style.background = "var(--red)";
+        }
+        $("probText").textContent = prob + "%";
+        $("probBar").style.width = prob + "%";
+        $("entryAdvice").textContent = `Expiración: ${$("tf").value} • ${pair.name}`;
+
+        signalHistory.unshift({
+          symbol: pair.name,
+          dir: isUp ? "UP" : "DOWN",
+          prob,
+          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+        });
+        if (signalHistory.length > 20) signalHistory.pop();
+        renderHistory();
       }
-      $("probTxt").textContent = "Probabilidad: " + prob + "%";
     }
 
-    $("pairSelect").addEventListener("change", e => {
+    function renderHistory() {
+      const list = $("historyList");
+      if (!signalHistory.length) {
+        list.innerHTML = `<p style="font-size:12px; color:var(--text-muted);">Aún no se han generado señales.</p>`;
+        return;
+      }
+      list.innerHTML = signalHistory.map(i => `
+        <div class="history-item">
+          <div>
+            <strong>${i.symbol}</strong>
+            <div style="font-size:10px; color:var(--text-muted);">${i.time}</div>
+          </div>
+          <div style="text-align:right;">
+            <span style="font-weight:800; color:${i.dir === "UP" ? "var(--green)" : "var(--red)"};">
+              ${i.dir === "UP" ? "▲ SUBE" : "▼ BAJA"}
+            </span>
+            <div style="font-size:11px; color:#d1d5db;">Prob: ${i.prob}%</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    setInterval(() => {
+      const tfSec = TFS[$("tf").value] || 60;
+      const rem = tfSec - (Math.floor(Date.now() / 1000) % tfSec);
+      const mins = Math.floor(rem / 60);
+      const secs = rem % 60;
+      $("candleTimer").textContent = `${mins < 10 ? "0" + mins : mins}:${secs < 10 ? "0" + secs : secs}`;
+    }, 500);
+
+    $("symbolSelect").addEventListener("change", e => {
       const [sym, name] = e.target.value.split("|");
       pair = { sym, name };
+      lastSignalEpoch = 0;
+      $("sessionName").textContent = sym.startsWith("frx") ? "Deriv Forex Market" : "Deriv Synthetic Engine • 24/7";
       start();
     });
 
     $("tf").addEventListener("change", () => {
+      lastSignalEpoch = 0;
       start();
     });
 
-    $("btnStart").addEventListener("click", () => {
-      start();
+    $("analyzeBtn").addEventListener("click", () => {
+      if (!candles.length) {
+        start();
+        return;
+      }
+      render(true);
+    });
+
+    $("clearHistBtn").addEventListener("click", () => {
+      signalHistory = [];
+      renderHistory();
+    });
+
+    document.querySelectorAll(".nav-item").forEach(item => {
+      item.addEventListener("click", () => {
+        document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+        item.classList.add("active");
+        const tab = item.dataset.tab;
+        $("viewSignal").style.display = tab === "signal" ? "flex" : "none";
+        $("viewHistory").classList.toggle("visible", tab === "history");
+        $("viewHelp").classList.toggle("visible", tab === "help");
+      });
     });
 
     start();
