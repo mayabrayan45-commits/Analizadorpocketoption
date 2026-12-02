@@ -655,7 +655,7 @@
       <h3 style="font-size:15px;">Guía de Precisión M1 en Deriv</h3>
       <p style="font-size:12px; color:#d1d5db; line-height:1.5;">
         • Entra a 1 minuto cuando el reloj marque entre <strong>00:59 y 00:45</strong> y la probabilidad supere el <strong>78%</strong>.<br><br>
-        • Si el estado marca error de red o desconectado, pulsa el banner inferior para reintentar la conexión con Deriv.
+        • El bot envía un latido automático cada 20s y se reconecta solo si la conexión se corta o vuelves a la pantalla.
       </p>
     </div>
   </div>
@@ -683,6 +683,11 @@
     let signalHistory = [];
     let lastSignalEpoch = 0;
 
+    let pingInterval = null;
+    let autoReconnectTimer = null;
+    let lastAliveTime = Date.now();
+    let keepAliveStarted = false;
+
     const badge = (t, ok = true) => {
       $("badge").textContent = t;
       $("badge").classList.toggle("bad", !ok);
@@ -695,6 +700,62 @@
       low: +c.low,
       close: +c.close
     });
+
+    function clearTimers() {
+      if (pingInterval) {
+        clearInterval(pingInterval);
+        pingInterval = null;
+      }
+      if (autoReconnectTimer) {
+        clearTimeout(autoReconnectTimer);
+        autoReconnectTimer = null;
+      }
+    }
+
+    function scheduleAutoReconnect(delayMs = 2000) {
+      if (autoReconnectTimer) clearTimeout(autoReconnectTimer);
+      autoReconnectTimer = setTimeout(() => {
+        if (!ws || ws.readyState !== 1) {
+          start();
+        }
+      }, delayMs);
+    }
+
+    function startKeepAlive() {
+      if (keepAliveStarted) return;
+      keepAliveStarted = true;
+
+      pingInterval = setInterval(() => {
+        if (ws && ws.readyState === 1) {
+          try {
+            ws.send(JSON.stringify({ ping: 1 }));
+          } catch (e) {
+            scheduleAutoReconnect(1000);
+          }
+          // Si lleva más de 55s sin recibir ningún mensaje/tick, forzar reconexión limpia
+          if (Date.now() - lastAliveTime > 55000) {
+            start();
+          }
+        } else {
+          scheduleAutoReconnect(1000);
+        }
+      }, 20000);
+
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          if (!ws || ws.readyState !== 1) {
+            start();
+          } else {
+            try { ws.send(JSON.stringify({ ping: 1 })); } catch (e) {}
+            loadHistory(true).catch(() => start());
+          }
+        }
+      });
+
+      window.addEventListener("online", () => {
+        scheduleAutoReconnect(500);
+      });
+    }
 
     function send(o) {
       return new Promise((res, rej) => {
@@ -736,15 +797,20 @@
           opened = true;
           done = true;
           clearTimeout(tm);
+          lastAliveTime = Date.now();
           resolve();
         };
         w.onerror = () => fail("conexión rechazada");
         w.onclose = () => {
           if (!opened) fail("conexión cerrada");
-          else if (my === gen) badge("DESCONECTADO", false);
+          else if (my === gen) {
+            badge("RECONECTANDO", false);
+            scheduleAutoReconnect(2000);
+          }
         };
         w.onmessage = e => {
           if (my !== gen) return;
+          lastAliveTime = Date.now();
           const m = JSON.parse(e.data);
           if (m.req_id && pend[m.req_id]) {
             const f = pend[m.req_id];
@@ -801,6 +867,7 @@
         a.candles ? a.candles.map(toC) : [],
         b.candles ? b.candles.map(toC) : []
       ];
+      lastAliveTime = Date.now();
       render();
       badge("DERIV EN VIVO");
       $("feed").textContent = "Velas de " + pair.name + " desde Deriv · " + new Date().toLocaleTimeString();
@@ -810,6 +877,7 @@
       gen++;
       pend = {};
       busy = false;
+      clearTimers();
       if (ws) {
         try { ws.close(); } catch (e) {}
         ws = null;
@@ -818,6 +886,7 @@
 
     async function start() {
       stop();
+      startKeepAlive();
       const my = gen;
       candles = [];
       htf = [[], []];
@@ -842,8 +911,9 @@
         }
       }
 
-      badge("ERROR DE RED", false);
-      $("feed").textContent = "No se pudo cargar. " + errs.join(" · ");
+      badge("REINTENTANDO", false);
+      $("feed").textContent = "Reintento automático activo… " + errs.join(" · ");
+      scheduleAutoReconnect(4000);
     }
 
     function ema(arr, p) {
@@ -1006,7 +1076,7 @@
     });
 
     $("analyzeBtn").addEventListener("click", () => {
-      if (!candles.length) {
+      if (!candles.length || !ws || ws.readyState !== 1) {
         start();
         return;
       }
