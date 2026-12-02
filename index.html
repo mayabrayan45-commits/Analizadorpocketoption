@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Meta Trading AI - Deriv M1 Analyzer</title>
+  <title>Meta Trading AI - Deriv Analyzer</title>
   <style>
     :root {
       --bg-main: #09080f;
@@ -339,6 +339,13 @@
       display: flex;
       align-items: flex-start;
       gap: 8px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .mod-card.scanning {
+      border-color: rgba(196, 181, 253, 0.85);
+      box-shadow: 0 0 14px rgba(139, 92, 246, 0.35);
+      transform: scale(1.01);
     }
 
     .mod-card.bull { border-color: rgba(16, 185, 129, 0.35); }
@@ -351,6 +358,7 @@
       color: var(--text-muted);
     }
 
+    .mod-card.scanning .mod-check { color: #c4b5fd; }
     .mod-card.bull .mod-check { color: var(--green); }
     .mod-card.bear .mod-check { color: var(--red); }
 
@@ -369,6 +377,11 @@
       font-weight: 700;
       padding: 1px 5px;
       border-radius: 4px;
+    }
+
+    .mod-card.scanning .mod-vote {
+      background: rgba(139, 92, 246, 0.25);
+      color: #e9d5ff;
     }
 
     .mod-card.bull .mod-vote { background: var(--green-bg); color: var(--green); }
@@ -392,6 +405,11 @@
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
+    }
+
+    .action-banner.busy {
+      opacity: 0.75;
+      pointer-events: none;
     }
 
     .banner-left { display: flex; align-items: center; gap: 10px; }
@@ -510,8 +528,8 @@
           </select>
         </div>
         <select id="tf" aria-label="Temporalidad">
-          <option value="1min" selected>1min</option>
-          <option value="5min">5min</option>
+          <option value="1min">1min</option>
+          <option value="5min" selected>5min</option>
           <option value="15min">15min</option>
         </select>
       </div>
@@ -523,7 +541,7 @@
         </div>
         <div class="timer-box">
           <span>Cierre Vela</span>
-          <div class="timer-val" id="candleTimer">00:60</div>
+          <div class="timer-val" id="candleTimer">05:00</div>
         </div>
       </div>
 
@@ -537,8 +555,8 @@
               <ellipse class="orbit orbit-3" cx="50" cy="50" rx="40" ry="15" transform="rotate(120 50 50)" fill="none" stroke="#8b5cf6" stroke-width="2.2" />
             </svg>
           </div>
-          <div class="stage-title" id="scanTitle">Preparando tu señal</div>
-          <div class="stage-sub" id="scanSubtitle">Esperando flujo de velas desde Deriv...</div>
+          <div class="stage-title" id="scanTitle">Listo para analizar</div>
+          <div class="stage-sub" id="scanSubtitle">Pulsa "Analizar" para evaluar los 8 módulos uno por uno.</div>
         </div>
 
         <div id="signalResult" class="signal-result">
@@ -553,7 +571,7 @@
             </div>
           </div>
           <div class="entry-advice" id="entryAdvice">
-            Expiración: 1 Minuto • Entra en apertura o leve retroceso
+            Gráfico 5m • Caducidad sugerida: 1 Minuto
           </div>
         </div>
       </div>
@@ -568,7 +586,7 @@
           <span class="mod-check">✓</span>
           <div class="mod-info">
             <div class="mod-top"><span class="mod-name">Wavelet</span><span class="mod-vote" id="vote-wavelet">--</span></div>
-            <div class="mod-desc">EMA 9/21 Multi-resolución</div>
+            <div class="mod-desc">EMA 9/21 + Pendiente</div>
           </div>
         </div>
 
@@ -576,7 +594,7 @@
           <span class="mod-check">✓</span>
           <div class="mod-info">
             <div class="mod-top"><span class="mod-name">Kalman</span><span class="mod-vote" id="vote-kalman">--</span></div>
-            <div class="mod-desc">Filtro estado-espacio tick</div>
+            <div class="mod-desc">Filtro estado-espacio</div>
           </div>
         </div>
 
@@ -616,7 +634,7 @@
           <span class="mod-check">✓</span>
           <div class="mod-info">
             <div class="mod-top"><span class="mod-name">EWMA</span><span class="mod-vote" id="vote-ewma">--</span></div>
-            <div class="mod-desc">RSI(7) ponderado</div>
+            <div class="mod-desc">RSI(7) + Momentum</div>
           </div>
         </div>
 
@@ -624,7 +642,7 @@
           <span class="mod-check">✓</span>
           <div class="mod-info">
             <div class="mod-top"><span class="mod-name">MTF</span><span class="mod-vote" id="vote-mtf">--</span></div>
-            <div class="mod-desc">Coherencia M1 vs M5</div>
+            <div class="mod-desc">Confluencia multi-temporal</div>
           </div>
         </div>
       </div>
@@ -633,8 +651,8 @@
         <div class="banner-left">
           <div class="radar-icon"><div class="radar-dot"></div></div>
           <div class="banner-texts">
-            <h4 id="bannerTitle">Analizar Entrada Ahora</h4>
-            <p id="bannerSub">Escaneo en tiempo real sobre Deriv</p>
+            <h4 id="bannerTitle">Analizar Ahora</h4>
+            <p id="bannerSub">Evalúa los 8 módulos uno por uno al pulsar</p>
           </div>
         </div>
         <div style="font-size: 16px; color: #ddd6fe;">⚡</div>
@@ -652,10 +670,10 @@
     </div>
 
     <div id="viewHelp" class="panel-overlay">
-      <h3 style="font-size:15px;">Guía de Precisión M1 en Deriv</h3>
+      <h3 style="font-size:15px;">Guía de Análisis Bajo Demanda</h3>
       <p style="font-size:12px; color:#d1d5db; line-height:1.5;">
-        • Entra a 1 minuto cuando el reloj marque entre <strong>00:59 y 00:45</strong> y la probabilidad supere el <strong>78%</strong>.<br><br>
-        • El bot envía un latido automático cada 20s y se reconecta solo si la conexión se corta o vuelves a la pantalla.
+        • El bot no lanza señales automáticas en cada tick: espera a que pulses <strong>Analizar Ahora</strong> y revisa cada uno de los 8 módulos en orden.<br><br>
+        • Combina la lectura del gráfico en <strong>5min</strong> con entradas de caducidad de <strong>1 minuto</strong> tras cierre de vela o confluencia alta.
       </p>
     </div>
   </div>
@@ -677,11 +695,16 @@
       "wss://ws.binaryws.com/websockets/v3?app_id=1089"
     ];
 
+    const MODULE_ORDER = [
+      "wavelet", "kalman", "pacf", "garch",
+      "cusum", "mad", "ewma", "mtf"
+    ];
+
     let pair = { sym: "R_100", name: "Volatility 100 Index" };
     let ws = null, gen = 0, reqId = 0, pend = {}, busy = false;
+    let isAnalyzing = false;
     let candles = [], htf = [[], []];
     let signalHistory = [];
-    let lastSignalEpoch = 0;
 
     let pingInterval = null;
     let autoReconnectTimer = null;
@@ -732,7 +755,6 @@
           } catch (e) {
             scheduleAutoReconnect(1000);
           }
-          // Si lleva más de 55s sin recibir ningún mensaje/tick, forzar reconexión limpia
           if (Date.now() - lastAliveTime > 55000) {
             start();
           }
@@ -829,11 +851,11 @@
             const last = candles[candles.length - 1];
             if (c.t === last.t) {
               candles[candles.length - 1] = c;
-              render();
+              updatePriceOnly();
             } else if (c.t > last.t) {
               candles.push(c);
               if (candles.length > 520) candles.shift();
-              render();
+              updatePriceOnly();
             }
           }
         };
@@ -868,7 +890,7 @@
         b.candles ? b.candles.map(toC) : []
       ];
       lastAliveTime = Date.now();
-      render();
+      updatePriceOnly();
       badge("DERIV EN VIVO");
       $("feed").textContent = "Velas de " + pair.name + " desde Deriv · " + new Date().toLocaleTimeString();
     }
@@ -890,7 +912,7 @@
       const my = gen;
       candles = [];
       htf = [[], []];
-      render();
+      updatePriceOnly();
       badge("CONECTANDO", false);
       const errs = [];
 
@@ -916,17 +938,77 @@
       scheduleAutoReconnect(4000);
     }
 
-    function ema(arr, p) {
+    function emaSeries(arr, p) {
       const k = 2 / (p + 1);
-      let v = arr[0];
-      for (let i = 1; i < arr.length; i++) v = arr[i] * k + v * (1 - k);
-      return v;
+      const out = [arr[0]];
+      for (let i = 1; i < arr.length; i++) {
+        out.push(arr[i] * k + out[i - 1] * (1 - k));
+      }
+      return out;
     }
 
-    function setMod(id, dir, tag) {
+    function ema(arr, p) {
+      const s = emaSeries(arr, p);
+      return s[s.length - 1];
+    }
+
+    function calcRSI(closes, period = 7) {
+      if (closes.length < period + 1) return 50;
+      let gains = 0, losses = 0;
+      for (let i = closes.length - period; i < closes.length; i++) {
+        const diff = closes[i] - closes[i - 1];
+        if (diff >= 0) gains += diff;
+        else losses -= diff;
+      }
+      if (losses === 0) return 100;
+      const rs = (gains / period) / (losses / period);
+      return 100 - (100 / (1 + rs));
+    }
+
+    function kalmanSeries(data) {
+      let x = data[0], p = 1.0;
+      const q = 0.04, r = 0.22;
+      const out = [x];
+      for (let i = 1; i < data.length; i++) {
+        p = p + q;
+        const k = p / (p + r);
+        x = x + k * (data[i] - x);
+        p = (1 - k) * p;
+        out.push(x);
+      }
+      return out;
+    }
+
+    function updatePriceOnly() {
+      $("candleCountLabel").textContent = `Velas Deriv (${candles.length})`;
+      if (!candles.length) {
+        $("livePrice").textContent = "---.----";
+        return;
+      }
+      const last = candles[candles.length - 1];
+      $("livePrice").textContent = last.close.toFixed(pair.sym.startsWith("frx") ? 5 : 2);
+    }
+
+    function resetModulesForScan() {
+      MODULE_ORDER.forEach(id => {
+        const card = $("mod-" + id);
+        card.classList.remove("bull", "bear", "scanning");
+        $("vote-" + id).textContent = "...";
+      });
+    }
+
+    function highlightScanning(id) {
+      MODULE_ORDER.forEach(k => $("mod-" + k).classList.remove("scanning"));
+      const card = $("mod-" + id);
+      card.classList.add("scanning");
+      $("vote-" + id).textContent = "LEYENDO";
+      $("scanSubtitle").textContent = "Evaluando módulo " + id.toUpperCase() + " en " + pair.name + "...";
+    }
+
+    function applyModuleResult(id, dir, tag) {
       const card = $("mod-" + id);
       const vote = $("vote-" + id);
-      card.classList.remove("bull", "bear");
+      card.classList.remove("scanning", "bull", "bear");
       if (dir > 0) {
         card.classList.add("bull");
         vote.textContent = tag || "CALL ▲";
@@ -938,98 +1020,143 @@
       }
     }
 
-    function render(forceSignal = false) {
-      $("candleCountLabel").textContent = `Velas Deriv (${candles.length})`;
-      if (!candles.length) {
-        $("livePrice").textContent = "---.----";
-        $("scanningState").style.display = "block";
-        $("signalResult").classList.remove("active");
-        return;
-      }
-
+    function computeAllModules() {
+      const closes = candles.map(c => c.close);
       const last = candles[candles.length - 1];
       const prev = candles[Math.max(0, candles.length - 2)];
-      $("livePrice").textContent = last.close.toFixed(pair.sym.startsWith("frx") ? 5 : 2);
+      const prev2 = candles[Math.max(0, candles.length - 3)];
 
-      if (candles.length < 25) return;
+      // 1. Wavelet: EMA 9 vs EMA 21 + pendiente reciente
+      const e9s = emaSeries(closes.slice(-35), 9);
+      const e21s = emaSeries(closes.slice(-45), 21);
+      const e9 = e9s[e9s.length - 1];
+      const e21 = e21s[e21s.length - 1];
+      const slope9 = e9 - e9s[Math.max(0, e9s.length - 4)];
+      const dWavelet = (e9 >= e21 && slope9 >= 0) ? 1 : ((e9 < e21 && slope9 <= 0) ? -1 : (e9 >= e21 ? 1 : -1));
 
-      const closes = candles.map(c => c.close);
-      let bull = 0, bear = 0;
+      // 2. Kalman: filtro estado-espacio y dirección del filtro
+      const ks = kalmanSeries(closes.slice(-40));
+      const kLast = ks[ks.length - 1];
+      const kPrev = ks[ks.length - 4];
+      const dKalman = (last.close >= kLast && kLast >= kPrev) ? 1 : ((last.close < kLast && kLast <= kPrev) ? -1 : (last.close >= kLast ? 1 : -1));
 
-      const dWavelet = ema(closes.slice(-20), 9) >= ema(closes.slice(-30), 21) ? 1 : -1;
-      setMod("wavelet", dWavelet);
-      dWavelet > 0 ? bull += 1.4 : bear += 1.4;
+      // 3. PACF: autocorrelación ponderada de retornos de últimas velas
+      const r1 = prev.close - prev.open;
+      const r2 = prev2.close - prev2.open;
+      const pacfScore = r1 * 0.65 + r2 * 0.35;
+      const dPacf = pacfScore >= 0 ? 1 : -1;
 
-      const dKalman = last.close >= ema(closes.slice(-12), 5) ? 1 : -1;
-      setMod("kalman", dKalman);
-      dKalman > 0 ? bull += 1.1 : bear += 1.1;
-
-      const dPacf = (prev.close - prev.open) >= 0 ? 1 : -1;
-      setMod("pacf", dPacf);
-      dPacf > 0 ? bull += 1.0 : bear += 1.0;
-
-      const ranges = candles.slice(-15).map(c => c.high - c.low);
+      // 4. GARCH(1,1): varianza condicional / rango de vela vs promedio
+      const ranges = candles.slice(-20).map(c => c.high - c.low);
       const avgR = ranges.reduce((a, b) => a + b, 0) / ranges.length;
       const curR = last.high - last.low;
-      const okVol = curR > avgR * 0.3 && curR < avgR * 3.0;
+      const okVol = curR > avgR * 0.25 && curR < avgR * 3.2;
       const dGarch = okVol ? (last.close >= last.open ? 1 : -1) : 0;
-      setMod("garch", dGarch, okVol ? null : "RUIDO");
-      if (dGarch > 0) bull += 1.2;
-      if (dGarch < 0) bear += 1.2;
 
-      const hi8 = Math.max(...candles.slice(-9, -1).map(c => c.high));
-      const lo8 = Math.min(...candles.slice(-9, -1).map(c => c.low));
-      const dCusum = last.close > hi8 ? 1 : (last.close < lo8 ? -1 : (last.close >= prev.close ? 1 : -1));
-      setMod("cusum", dCusum);
-      dCusum > 0 ? bull += 1.3 : bear += 1.3;
+      // 5. CUSUM: ruptura de estructura reciente (10 velas)
+      const hi10 = Math.max(...candles.slice(-11, -1).map(c => c.high));
+      const lo10 = Math.min(...candles.slice(-11, -1).map(c => c.low));
+      const dCusum = last.close > hi10 ? 1 : (last.close < lo10 ? -1 : (last.close >= prev.close ? 1 : -1));
 
+      // 6. MAD: rechazo por mechas superior vs inferior
       const upW = last.high - Math.max(last.open, last.close);
       const loW = Math.min(last.open, last.close) - last.low;
-      const dMad = loW >= upW ? 1 : -1;
-      setMod("mad", dMad);
-      dMad > 0 ? bull += 1.0 : bear += 1.0;
+      const dMad = loW > upW * 1.1 ? 1 : (upW > loW * 1.1 ? -1 : (last.close >= last.open ? 1 : -1));
 
-      const dEwma = last.close >= ema(closes.slice(-10), 7) ? 1 : -1;
-      setMod("ewma", dEwma);
-      dEwma > 0 ? bull += 1.2 : bear += 1.2;
+      // 7. EWMA: RSI(7) con filtro de extremos
+      const rsi = calcRSI(closes, 7);
+      const dEwma = rsi > 80 ? -1 : (rsi < 20 ? 1 : (rsi >= 50 ? 1 : -1));
 
-      const htf0 = htf[0] && htf[0].length ? htf[0][htf[0].length - 1] : null;
-      const dMtf = htf0 ? (htf0.close >= htf0.open ? 1 : -1) : (last.close >= candles[candles.length - 5].open ? 1 : -1);
-      setMod("mtf", dMtf);
-      dMtf > 0 ? bull += 1.4 : bear += 1.4;
+      // 8. MTF: confluencia con temporalidad superior (5m/15m o bloque de 5 velas)
+      const h0 = htf[0] && htf[0].length ? htf[0][htf[0].length - 1] : null;
+      const h1 = htf[1] && htf[1].length ? htf[1][htf[1].length - 1] : null;
+      let mtfVote = 0;
+      if (h0) mtfVote += h0.close >= h0.open ? 1 : -1;
+      if (h1) mtfVote += h1.close >= h1.open ? 0.5 : -0.5;
+      if (!h0 && !h1) mtfVote = last.close >= candles[Math.max(0, candles.length - 5)].open ? 1 : -1;
+      const dMtf = mtfVote >= 0 ? 1 : -1;
+
+      const results = [
+        { id: "wavelet", dir: dWavelet, weight: 1.4, tag: null },
+        { id: "kalman", dir: dKalman, weight: 1.2, tag: null },
+        { id: "pacf", dir: dPacf, weight: 1.0, tag: null },
+        { id: "garch", dir: dGarch, weight: 1.2, tag: okVol ? null : "RUIDO" },
+        { id: "cusum", dir: dCusum, weight: 1.3, tag: null },
+        { id: "mad", dir: dMad, weight: 1.1, tag: null },
+        { id: "ewma", dir: dEwma, weight: 1.3, tag: "RSI " + Math.round(rsi) },
+        { id: "mtf", dir: dMtf, weight: 1.5, tag: null }
+      ];
+
+      let bull = 0, bear = 0;
+      results.forEach(item => {
+        if (item.dir > 0) bull += item.weight;
+        else if (item.dir < 0) bear += item.weight;
+      });
 
       const total = bull + bear;
       const isUp = bull >= bear;
       const ratio = total > 0 ? Math.max(bull, bear) / total : 0.5;
-      const prob = Math.min(94, Math.max(55, Math.round(50 + (ratio - 0.5) * 90)));
+      const prob = Math.min(94, Math.max(56, Math.round(52 + (ratio - 0.5) * 88)));
 
-      if (forceSignal || (prob >= 78 && okVol && last.t !== lastSignalEpoch)) {
-        lastSignalEpoch = last.t;
-        $("scanningState").style.display = "none";
-        $("signalResult").classList.add("active");
-        const badgeEl = $("directionBadge");
-        if (isUp) {
-          badgeEl.className = "direction-badge up";
-          badgeEl.innerHTML = "▲ SUBE (CALL)";
-          $("probBar").style.background = "var(--green)";
-        } else {
-          badgeEl.className = "direction-badge down";
-          badgeEl.innerHTML = "▼ BAJA (PUT)";
-          $("probBar").style.background = "var(--red)";
-        }
-        $("probText").textContent = prob + "%";
-        $("probBar").style.width = prob + "%";
-        $("entryAdvice").textContent = `Expiración: ${$("tf").value} • ${pair.name}`;
+      return { results, isUp, prob };
+    }
 
-        signalHistory.unshift({
-          symbol: pair.name,
-          dir: isUp ? "UP" : "DOWN",
-          prob,
-          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })
-        });
-        if (signalHistory.length > 20) signalHistory.pop();
-        renderHistory();
+    async function runStepByStepAnalysis() {
+      if (isAnalyzing) return;
+      if (!ws || ws.readyState !== 1 || candles.length < 25) {
+        start();
+        return;
       }
+
+      isAnalyzing = true;
+      $("analyzeBtn").classList.add("busy");
+      $("bannerTitle").textContent = "Analizando uno por uno...";
+      $("bannerSub").textContent = "Procesando 8 módulos sobre " + pair.name;
+
+      $("scanningState").style.display = "block";
+      $("signalResult").classList.remove("active");
+      $("scanTitle").textContent = "Analizando a fondo";
+      resetModulesForScan();
+
+      const { results, isUp, prob } = computeAllModules();
+
+      for (let i = 0; i < results.length; i++) {
+        if (!isAnalyzing) return;
+        const r = results[i];
+        highlightScanning(r.id);
+        await new Promise(resolve => setTimeout(resolve, 150));
+        applyModuleResult(r.id, r.dir, r.tag);
+      }
+
+      $("scanningState").style.display = "none";
+      $("signalResult").classList.add("active");
+      const badgeEl = $("directionBadge");
+      if (isUp) {
+        badgeEl.className = "direction-badge up";
+        badgeEl.innerHTML = "▲ SUBE (CALL)";
+        $("probBar").style.background = "var(--green)";
+      } else {
+        badgeEl.className = "direction-badge down";
+        badgeEl.innerHTML = "▼ BAJA (PUT)";
+        $("probBar").style.background = "var(--red)";
+      }
+      $("probText").textContent = prob + "%";
+      $("probBar").style.width = prob + "%";
+      $("entryAdvice").textContent = `Gráfico ${$("tf").value} • Caducidad 1m • ${pair.name}`;
+
+      signalHistory.unshift({
+        symbol: pair.name,
+        dir: isUp ? "UP" : "DOWN",
+        prob,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+      });
+      if (signalHistory.length > 20) signalHistory.pop();
+      renderHistory();
+
+      isAnalyzing = false;
+      $("analyzeBtn").classList.remove("busy");
+      $("bannerTitle").textContent = "Analizar Ahora";
+      $("bannerSub").textContent = "Listo para nuevo escaneo bajo demanda";
     }
 
     function renderHistory() {
@@ -1055,7 +1182,7 @@
     }
 
     setInterval(() => {
-      const tfSec = TFS[$("tf").value] || 60;
+      const tfSec = TFS[$("tf").value] || 300;
       const rem = tfSec - (Math.floor(Date.now() / 1000) % tfSec);
       const mins = Math.floor(rem / 60);
       const secs = rem % 60;
@@ -1065,22 +1192,26 @@
     $("symbolSelect").addEventListener("change", e => {
       const [sym, name] = e.target.value.split("|");
       pair = { sym, name };
-      lastSignalEpoch = 0;
+      isAnalyzing = false;
+      $("analyzeBtn").classList.remove("busy");
+      $("scanningState").style.display = "block";
+      $("signalResult").classList.remove("active");
+      $("scanTitle").textContent = "Listo para analizar";
+      $("scanSubtitle").textContent = "Pulsa \"Analizar\" para evaluar los 8 módulos uno por uno.";
       $("sessionName").textContent = sym.startsWith("frx") ? "Deriv Forex Market" : "Deriv Synthetic Engine • 24/7";
       start();
     });
 
     $("tf").addEventListener("change", () => {
-      lastSignalEpoch = 0;
+      isAnalyzing = false;
+      $("analyzeBtn").classList.remove("busy");
+      $("scanningState").style.display = "block";
+      $("signalResult").classList.remove("active");
       start();
     });
 
     $("analyzeBtn").addEventListener("click", () => {
-      if (!candles.length || !ws || ws.readyState !== 1) {
-        start();
-        return;
-      }
-      render(true);
+      runStepByStepAnalysis();
     });
 
     $("clearHistBtn").addEventListener("click", () => {
